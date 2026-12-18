@@ -617,9 +617,12 @@ indexar();
 async function cargarDelPanel(){
   try{
     const c=new AbortController(); const t=setTimeout(()=>c.abort(),4000);
-    const r=await fetch('api/productos',{signal:c.signal,cache:'no-store'}); clearTimeout(t);
+    // en GitHub Pages los productos salen del propio repositorio (datos/productos.json, lo actualiza el panel)
+    const enGitHub=location.hostname.endsWith('github.io');
+    const r=await fetch(enGitHub?'datos/productos.json':'api/productos',{signal:c.signal,cache:'no-store'}); clearTimeout(t);
     if(!r.ok) return;
-    const d=await r.json(); if(!Array.isArray(d)||!d.length) return;
+    let d=await r.json(); if(!Array.isArray(d)||!d.length) return;
+    d=d.filter(p=>p.visible!==false).sort((a,b)=>(a.orden||0)-(b.orden||0));
     PRODUCTOS.length=0; PRODUCTOS.push(...d); indexar();
   }catch(e){ console.warn('panel sin respuesta, se usa el inventario incluido'); }
 }

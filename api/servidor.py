@@ -137,9 +137,26 @@ class Manejador(BaseHTTPRequestHandler):
     def log_message(self, fmt, *a):
         sys.stderr.write('%s %s\n' % (self.headers.get('X-Real-IP', '-'), fmt % a))
 
+    ORIGENES = {'https://guajiranetwork.github.io', 'https://guajiranetwork.ve'}
+
+    def cors(self):
+        o = self.headers.get('Origin', '')
+        if o in self.ORIGENES:
+            self.send_header('Access-Control-Allow-Origin', o)
+            self.send_header('Vary', 'Origin')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+            self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+            self.send_header('Access-Control-Max-Age', '86400')
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.cors()
+        self.end_headers()
+
     def responder(self, codigo, obj):
         cuerpo = json.dumps(obj, ensure_ascii=False).encode()
         self.send_response(codigo)
+        self.cors()
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Length', str(len(cuerpo)))

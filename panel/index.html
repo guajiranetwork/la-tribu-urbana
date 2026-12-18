@@ -159,7 +159,11 @@ main{padding:12px 14px 120px;max-width:900px;margin:0 auto}
 <div class="cargando oculto" id="cargando"><div><i></i><span id="cargandoTxt">Subiendo…</span></div></div>
 
 <script>
-const API='../api', $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* en GitHub Pages el panel guarda en el servidor de la tienda; las fotos se ven desde ahí al instante */
+const EN_GITHUB=location.hostname.endsWith('github.io');
+const API= EN_GITHUB ? 'https://guajiranetwork.ve/tribu/api' : '../api';
+const FOTOS= EN_GITHUB ? 'https://guajiranetwork.ve/tribu/' : '../';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let token=localStorage.getItem('ltu_panel')||'', prods=[], filtro='Todos', editando=null, fotoB64=null;
 const GRUPOS=['Todos','Relojes','Pulseras','Estuches','Ocultos','Agotados','Sin precio'];
@@ -208,7 +212,7 @@ function pintar(){
 }
 function fila(p){
   return `<article class="prod ${p.visible===false?'apagado':''}" data-id="${p.id}">
-    <div class="foto ${p.tipo==='foto'?'marco':''}" style="background-image:url('../${esc(p.img)}')"></div>
+    <div class="foto ${p.tipo==='foto'?'marco':''}" style="background-image:url('${FOTOS}${esc(p.img)}')"></div>
     <div>
       <div class="mk">${esc(p.marca)}${p.modelo&&p.modelo!==p.marca?' · '+esc(p.modelo):''}</div><div class="nom">${esc(p.n)}</div>
       <div class="controles">
@@ -265,7 +269,7 @@ function abrirHoja(p){
   $('#fN').value=p?.n||''; $('#fMarca').value=p?.marca||''; $('#fModelo').value=p?.modelo||''; $('#fCat').value=p?.cat||'Relojes';
   $('#fPrecio').value=p?.precio??''; $('#fStock').value=p?.stock??''; $('#fDetalle').value=p?.detalle||''; $('#fDesc').value=p?.desc||''; $('#fSello').value=p?.sello||'';
   $('#recortar').checked=!p && true;
-  const s=$('#subir'); s.classList.toggle('con',!!p); s.style.backgroundImage=p?`url('../${p.img}')`:''; $('#subirTxt').textContent=p?'Toca para cambiar la foto':'Toca para tomar o elegir la foto';
+  const s=$('#subir'); s.classList.toggle('con',!!p); s.style.backgroundImage=p?`url('${FOTOS}${p.img}')`:''; $('#subirTxt').textContent=p?'Toca para cambiar la foto':'Toca para tomar o elegir la foto';
   $('#borrar').classList.toggle('oculto',!p); $('#errHoja').textContent='';
   $('#hoja').classList.add('on'); $('#velo').classList.add('on');
 }
