@@ -650,7 +650,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOVIL = matchMedia('(max-width:860px),(pointer:coarse)').matches;
 const dinero = v => v==null ? 'Consultar' : TIENDA.moneda + Number(v).toLocaleString('es-VE');
-const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const foto = (p,cls='foto') => `<img class="${cls}${p.tipo==='foto'?' enmarcada':''}" src="${p.img}" alt="${esc(p.marca+' '+p.n)}" draggable="false" loading="lazy" decoding="async">`;
 /* esfera gigante: escala la foto para que la esfera ocupe ~84% del cuadro */
 function esferaHTML(p){
@@ -829,7 +829,7 @@ function detalleHTML(p){
       <h1 data-vt="nombre"><span class="mk-h">${esc(p.marca)}</span>${esc(p.n)}</h1>
       ${agotado(p)?`<button class="pill anim agot" style="--i:1" data-preguntar="${p.id}" data-hover>Agotado · Avísame por WhatsApp</button>`:`<button class="pill anim" style="--i:1" data-add="${p.id}" data-hover>${iconoMas} Agregar al pedido</button>`}
       <p class="desc anim" style="--i:2">${esc(p.desc)}</p>
-      <div class="ref anim" style="--i:3">${esc(p.n)}${p.mm?`, ${p.mm} mm`:''}${p.mat?`, ${esc(p.mat)}`:''}<br>${esc(p.detalle)}<br><span class="pr" data-vt="precio">${p.precio==null?'Precio por WhatsApp':dinero(p.precio)}</span></div>
+      <div class="ref anim" style="--i:3">${esc(p.n)}${p.mm?`, ${p.mm} mm`:''}${p.mat?`, ${esc(p.mat)}`:''}${p.detalle?`<br>${esc(p.detalle)}`:""}<br><span class="pr" data-vt="precio">${p.precio==null?'Precio por WhatsApp':dinero(p.precio)}</span></div>
     </div>
     <div class="det-reloj"><div class="rw" data-vt="reloj" id="detRW">${foto(p)}</div></div>
     <div class="det-botones">
