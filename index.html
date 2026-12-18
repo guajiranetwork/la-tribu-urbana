@@ -614,17 +614,28 @@ const PROD = {};
 function indexar(){ for(const k in PROD) delete PROD[k]; PRODUCTOS.forEach(p=>PROD[p.id]=p); }
 indexar();
 /* datos en vivo desde el panel (si el servidor no responde, queda el inventario incluido) */
+/* Firebase (proyecto latribuurbana): un solo documento con todos los productos = 1 lectura por visita */
+const FB={key:'AIzaSyD76Oobo1n0xm7WCFPMO3KIY3OmbW_7MPA', base:'https://firestore.googleapis.com/v1/projects/latribuurbana/databases/(default)/documents/'};
+async function conTiempo(url,ms){ const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms); try{ return await fetch(url,{signal:c.signal,cache:'no-store'}); } finally{ clearTimeout(t); } }
 async function cargarDelPanel(){
-  try{
-    const c=new AbortController(); const t=setTimeout(()=>c.abort(),4000);
-    // en GitHub Pages los productos salen del propio repositorio (datos/productos.json, lo actualiza el panel)
-    const enGitHub=location.hostname.endsWith('github.io');
-    const r=await fetch(enGitHub?'datos/productos.json':'api/productos',{signal:c.signal,cache:'no-store'}); clearTimeout(t);
-    if(!r.ok) return;
-    let d=await r.json(); if(!Array.isArray(d)||!d.length) return;
-    d=d.filter(p=>p.visible!==false).sort((a,b)=>(a.orden||0)-(b.orden||0));
-    PRODUCTOS.length=0; PRODUCTOS.push(...d); indexar();
-  }catch(e){ console.warn('panel sin respuesta, se usa el inventario incluido'); }
+  let d=null;
+  try{   // 1) Firebase (lo que edita el panel, al instante)
+    const r=await conTiempo(FB.base+'catalogo/productos?key='+FB.key,5000);
+    if(r.ok){ const j=await r.json(); d=JSON.parse(j.fields.json.stringValue); }
+  }catch(e){ console.warn('Firebase sin respuesta, se usa la copia del repositorio'); }
+  if(!Array.isArray(d)||!d.length){   // 2) copia en el repositorio
+    try{ const r=await conTiempo('datos/productos.json',5000); if(r.ok) d=await r.json(); }catch(e){}
+  }
+  if(!Array.isArray(d)||!d.length) return;   // 3) inventario.js incluido
+  d=d.filter(p=>p.visible!==false).sort((a,b)=>(a.orden||0)-(b.orden||0));
+  // fotos subidas desde el panel (fs:<id>) -> se traen de Firebase como data URL
+  await Promise.all(d.filter(p=>String(p.img).startsWith('fs:')).map(async p=>{
+    const id=String(p.img).slice(3).split('?')[0];
+    try{ const r=await conTiempo(FB.base+'fotos/'+encodeURIComponent(id)+'?key='+FB.key,6000); const j=await r.json(); p.img=j.fields.data.stringValue; }
+    catch(e){ p.visible=false; }
+  }));
+  d=d.filter(p=>p.visible!==false && !String(p.img).startsWith('fs:'));
+  PRODUCTOS.length=0; PRODUCTOS.push(...d); indexar();
 }
 const agotado=p=>p.stock===0;
 const selloDe=p=> agotado(p)?'Agotado' : (p.stock>0&&p.stock<=2)?'Últimas unidades' : p.sello==='TOP'?'Más pedido' : p.sello==='NUEVO'?'Nuevo' : (p.sello||'');

@@ -3,7 +3,12 @@
 Catálogo virtual de la tienda **La Tribu Urbana** (relojes, pulseras de oro laminado, estuches y bolsitos) con pedido por WhatsApp como imagen, y un **panel** para que la tienda maneje precios, cantidades y productos.
 
 - Catálogo: https://guajiranetwork.ve/tribu/
-- Panel: https://guajiranetwork.ve/tribu/panel/ (con clave)
+- Catálogo (GitHub Pages): https://guajiranetwork.github.io/la-tribu-urbana/
+- Panel: https://guajiranetwork.github.io/la-tribu-urbana/panel/ (sin clave, decisión de la tienda: no compartir el link)
+
+**Datos en Firebase** (proyecto `latribuurbana`): `catalogo/productos` guarda todos los productos en un campo `json` (1 lectura por visita) y `fotos/{id}` las fotos que sube el panel. Reglas en `firestore.rules`. Si Firebase no responde, el catálogo usa `datos/productos.json` del repo.
+
+> `api/` y `despliegue/` son la versión anterior en el VPS (ya apagada); quedan como referencia.
 
 ## Estructura
 

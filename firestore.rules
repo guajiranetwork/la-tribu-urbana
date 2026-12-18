@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Panel SIN clave (decisión de la tienda): cualquiera con el link del panel puede editar.
+    // Igual se limita qué se puede escribir: solo estos dos lugares y con el formato correcto.
+    match /catalogo/productos {
+      allow read: if true;
+      allow write: if request.resource.data.json is string
+                   && request.resource.data.json.size() < 900000;
+    }
+    match /fotos/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.data is string
+                            && request.resource.data.data.size() < 900000;
+      allow delete: if true;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -106,7 +106,7 @@ main{padding:12px 14px 120px;max-width:900px;margin:0 auto}
 </head>
 <body>
 
-<section id="login">
+<section id="login" class="oculto">
   <form id="fLogin">
     <img src="../logo.webp" alt="">
     <h1>PANEL DE LA TIENDA</h1>
@@ -136,7 +136,6 @@ main{padding:12px 14px 120px;max-width:900px;margin:0 auto}
   <h2 id="hTitulo">Nuevo producto</h2>
   <div class="grid">
     <label class="subir" id="subir"><input type="file" id="archivo" accept="image/*" hidden><span id="subirTxt">Toca para tomar o elegir la foto</span></label>
-    <label class="check" id="filaRecorte"><input type="checkbox" id="recortar"> <span>Quitar el fondo para que el reloj flote como en el catálogo. Si el resultado no queda bien, cambia la foto sin esta opción y saldrá con marco negro.</span></label>
     <div class="campo"><label>Nombre *</label><input id="fN" required maxlength="80" placeholder="Ej: Submariner verde"></div>
     <div class="dos">
       <div class="campo"><label>Marca</label><input id="fMarca" maxlength="40" list="marcas" placeholder="Ej: Rolex"><datalist id="marcas"></datalist></div>
@@ -158,35 +157,71 @@ main{padding:12px 14px 120px;max-width:900px;margin:0 auto}
 <div class="aviso" id="aviso"></div>
 <div class="cargando oculto" id="cargando"><div><i></i><span id="cargandoTxt">Subiendo…</span></div></div>
 
-<script>
-/* en GitHub Pages el panel guarda en el servidor de la tienda; las fotos se ven desde ahí al instante */
-const EN_GITHUB=location.hostname.endsWith('github.io');
-const API= EN_GITHUB ? 'https://guajiranetwork.ve/tribu/api' : '../api';
-const FOTOS= EN_GITHUB ? 'https://guajiranetwork.ve/tribu/' : '../';
+<script type="module">
+/* ===== Datos en Firebase (proyecto latribuurbana) =====
+   catalogo/productos  -> { json: "[...]" }  (todos los productos en un solo documento: 1 lectura por visita)
+   fotos/{id}          -> { data: "data:image/webp;base64,..." }  (fotos que sube el panel) */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+const app=initializeApp({ apiKey:"AIzaSyD76Oobo1n0xm7WCFPMO3KIY3OmbW_7MPA", authDomain:"latribuurbana.firebaseapp.com", projectId:"latribuurbana", storageBucket:"latribuurbana.firebasestorage.app", messagingSenderId:"21026473006", appId:"1:21026473006:web:8a0e27cd1a8815acd54bbf" });
+const db=getFirestore(app);   // panel SIN clave (decisión de la tienda): abre directo
+const REF=doc(db,'catalogo','productos');
+const FS={};                                        // fotos subidas desde el panel (id -> dataURL)
+
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let token=localStorage.getItem('ltu_panel')||'', prods=[], filtro='Todos', editando=null, fotoB64=null;
+let prods=[], filtro='Todos', editando=null, fotoB64=null;
 const GRUPOS=['Todos','Relojes','Pulseras','Estuches','Ocultos','Agotados','Sin precio'];
 const ETQ={Estuches:'Estuches y bolsitos'};
+const CATS=['Relojes','Pulseras','Estuches'];
+const fsId=img=>String(img).slice(3).split('?')[0];
+const fotoSrc=p=> String(p.img||'').startsWith('fs:') ? (FS[fsId(p.img)]||'') : '../'+p.img;
+let avisoT; function aviso(t){ const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(avisoT); avisoT=setTimeout(()=>a.classList.remove('on'),1800); }
+const mensaje=e=>{ const c=e&&e.code||''; return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Clave incorrecta'
+  : c.includes('too-many-requests')?'Demasiados intentos. Espera unos minutos.' : c.includes('permission-denied')?'Sin permiso para guardar (revisa las reglas de Firebase)'
+  : c.includes('unavailable')||c.includes('network')?'Sin conexión. Revisa el internet.' : (e&&e.message)||'Error'; };
 
-async function api(ruta,op={}){
-  const r=await fetch(API+ruta,{...op,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,...(op.headers||{})}});
-  const d=await r.json().catch(()=>({error:'Sin conexión con el servidor'}));
-  if(r.status===401&&ruta!=='/login'){ salir(); throw new Error('Tu sesión venció, entra de nuevo'); }
-  if(!r.ok) throw new Error(d.error||'Error');
+function num(v,entero){ if(v===''||v==null) return null; const x=Number(String(v).replace(',','.')); if(!isFinite(x)||x<0) throw new Error('Número inválido'); return entero?Math.round(x):Math.round(x*100)/100; }
+function limpiar(campo,v){
+  if(campo==='precio') return num(v,false);
+  if(campo==='stock') return num(v,true);
+  if(campo==='visible') return !!v;
+  if(campo==='cat') return CATS.includes(v)?v:'Relojes';
+  if(['sello','detalle','desc','modelo'].includes(campo)) return String(v||'').trim().slice(0,500)||null;
+  return String(v||'').trim().slice(0,80);
+}
+/* lee-modifica-guarda en una transacción (si dos personas editan a la vez no se pisan) */
+async function modificar(fn){
+  let resultado;
+  await runTransaction(db, async tx=>{
+    const s=await tx.get(REF); const lista=s.exists()?JSON.parse(s.data().json):[];
+    resultado=fn(lista);
+    tx.set(REF,{json:JSON.stringify(lista),actualizado:serverTimestamp()});
+  });
+  return resultado;
+}
+async function cargarFotos(lista){
+  const ids=[...new Set(lista.filter(p=>String(p.img).startsWith('fs:')).map(p=>fsId(p.img)))].filter(i=>!FS[i]);
+  await Promise.all(ids.map(async i=>{ const d=await getDoc(doc(db,'fotos',i)); if(d.exists()) FS[i]=d.data().data; }));
+}
+/* foto: se achica en el teléfono a webp de máx. 700 px (cabe en un documento de Firestore) */
+async function prepararFoto(file){
+  const url=URL.createObjectURL(file); const im=new Image(); await new Promise((r,x)=>{im.onload=r; im.onerror=x; im.src=url;});
+  const W=im.width,H=im.height, obj=4/5; let sx=0,sy=0,sw=W,sh=H;
+  if(W/H>obj){ sw=H*obj; sx=(W-sw)/2; } else { sh=W/obj; sy=(H-sh)/2; }   // encuadre 4:5 como el resto
+  const c=document.createElement('canvas'); c.width=640; c.height=800;
+  c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,640,800);
+  let q=.8, d=c.toDataURL('image/webp',q); while(d.length>700000&&q>.4){ q-=.1; d=c.toDataURL('image/webp',q); }
+  if(!d.startsWith('data:image/webp')) d=c.toDataURL('image/jpeg',.8);
   return d;
 }
-function salir(){ token=''; localStorage.removeItem('ltu_panel'); $('#app').classList.add('oculto'); $('#login').classList.remove('oculto'); }
-let avisoT; function aviso(t){ const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(avisoT); avisoT=setTimeout(()=>a.classList.remove('on'),1800); }
+function slug(t){ return (t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40))||'producto'; }
 
-$('#fLogin').addEventListener('submit',async e=>{
-  e.preventDefault(); $('#errLogin').textContent='';
-  try{ const d=await api('/login',{method:'POST',body:JSON.stringify({clave:$('#clave').value})}); token=d.token; localStorage.setItem('ltu_panel',token); entrar(); }
-  catch(er){ $('#errLogin').textContent=er.message; }
-});
+entrar();
 
 async function entrar(){
-  try{ prods=await api('/admin/productos'); }catch(e){ return; }
+  try{ const s=await getDoc(REF); prods=s.exists()?JSON.parse(s.data().json):[]; prods.sort((a,b)=>(a.orden||0)-(b.orden||0)); await cargarFotos(prods); }
+  catch(e){ $('#login').classList.remove('oculto'); $('#login form').innerHTML=`<img src="../logo.webp" alt=""><h1>SIN CONEXIÓN</h1><p>${esc(mensaje(e))}</p><button class="btn principal" onclick="location.reload()">Reintentar</button>`; return; }
   $('#login').classList.add('oculto'); $('#app').classList.remove('oculto');
   $('#marcas').innerHTML=[...new Set(prods.map(p=>p.marca))].sort().map(m=>`<option value="${esc(m)}">`).join('');
   $('#modelos').innerHTML=[...new Set(prods.map(p=>p.modelo).filter(Boolean))].sort().map(m=>`<option value="${esc(m)}">`).join('');
@@ -212,7 +247,7 @@ function pintar(){
 }
 function fila(p){
   return `<article class="prod ${p.visible===false?'apagado':''}" data-id="${p.id}">
-    <div class="foto ${p.tipo==='foto'?'marco':''}" style="background-image:url('${FOTOS}${esc(p.img)}')"></div>
+    <div class="foto ${p.tipo==='foto'?'marco':''}" style="background-image:url('${fotoSrc(p)}')"></div>
     <div>
       <div class="mk">${esc(p.marca)}${p.modelo&&p.modelo!==p.marca?' · '+esc(p.modelo):''}</div><div class="nom">${esc(p.n)}</div>
       <div class="controles">
@@ -233,12 +268,13 @@ const temporizadores={};
 async function guardarCampo(id,campo,valor,art){
   const est=art&&art.querySelector('[data-estado]'); if(est){ est.className='estado'; est.textContent='Guardando…'; }
   try{
-    const p=await api('/admin/productos/'+id,{method:'PUT',body:JSON.stringify({[campo]:valor})});
+    const v=limpiar(campo,valor);
+    const p=await modificar(lista=>{ const x=lista.find(q=>q.id===id); if(!x) throw new Error('Ese producto ya no existe'); x[campo]=v; return x; });
     Object.assign(prods.find(x=>x.id===id),p);
     if(est){ est.className='estado ok'; est.textContent='Guardado ✓'; setTimeout(()=>{ if(est.textContent==='Guardado ✓') est.textContent=''; },1500); }
     if(campo==='visible'){ art.classList.toggle('apagado',!p.visible); art.querySelector('.interruptor span').textContent=p.visible?'Visible':'Oculto'; }
     actualizarResumen();
-  }catch(e){ if(est){ est.className='estado mal'; est.textContent=e.message; } }
+  }catch(e){ if(est){ est.className='estado mal'; est.textContent=mensaje(e); } }
 }
 function actualizarResumen(){ const f=$('#lista').scrollTop; const res=$('#resumen'); const vis=prods.filter(p=>p.visible!==false).length, u=prods.reduce((s,p)=>s+(p.stock||0),0);
   res.innerHTML=`<span><b>${prods.length}</b> productos</span><span><b>${vis}</b> visibles</span><span><b>${prods.filter(p=>p.precio!=null).length}</b> con precio</span><span><b>${u}</b> unidades contadas</span>`; }
@@ -268,44 +304,50 @@ function abrirHoja(p){
   $('#hTitulo').textContent=p?'Editar producto':'Nuevo producto';
   $('#fN').value=p?.n||''; $('#fMarca').value=p?.marca||''; $('#fModelo').value=p?.modelo||''; $('#fCat').value=p?.cat||'Relojes';
   $('#fPrecio').value=p?.precio??''; $('#fStock').value=p?.stock??''; $('#fDetalle').value=p?.detalle||''; $('#fDesc').value=p?.desc||''; $('#fSello').value=p?.sello||'';
-  $('#recortar').checked=!p && true;
-  const s=$('#subir'); s.classList.toggle('con',!!p); s.style.backgroundImage=p?`url('${FOTOS}${p.img}')`:''; $('#subirTxt').textContent=p?'Toca para cambiar la foto':'Toca para tomar o elegir la foto';
+  const s=$('#subir'); s.classList.toggle('con',!!p); s.style.backgroundImage=p?`url('${fotoSrc(p)}')`:''; $('#subirTxt').textContent=p?'Toca para cambiar la foto':'Toca para tomar o elegir la foto';
   $('#borrar').classList.toggle('oculto',!p); $('#errHoja').textContent='';
   $('#hoja').classList.add('on'); $('#velo').classList.add('on');
 }
 function cerrarHoja(){ $('#hoja').classList.remove('on'); $('#velo').classList.remove('on'); }
 $('#nuevo').addEventListener('click',()=>abrirHoja(null));
 $('#cancelar').addEventListener('click',cerrarHoja); $('#velo').addEventListener('click',cerrarHoja);
-/* la foto se achica en el teléfono antes de subir (máx. 1600 px) */
 $('#archivo').addEventListener('change',async e=>{
   const f=e.target.files[0]; if(!f) return;
-  const url=URL.createObjectURL(f); const im=new Image(); await new Promise(r=>{im.onload=r; im.src=url;});
-  const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height); fotoB64=c.toDataURL('image/jpeg',.9);
-  const s=$('#subir'); s.classList.add('con'); s.style.backgroundImage=`url(${fotoB64})`;
+  try{ fotoB64=await prepararFoto(f); const s=$('#subir'); s.classList.add('con'); s.style.backgroundImage=`url(${fotoB64})`; }
+  catch(er){ $('#errHoja').textContent='No se pudo leer esa foto'; }
 });
 $('#hoja').addEventListener('submit',async e=>{
   e.preventDefault(); $('#errHoja').textContent='';
-  const datos={n:$('#fN').value, marca:$('#fMarca').value, modelo:$('#fModelo').value, cat:$('#fCat').value, precio:$('#fPrecio').value.trim(), stock:$('#fStock').value.trim(), detalle:$('#fDetalle').value, desc:$('#fDesc').value, sello:$('#fSello').value};
   if(!editando && !fotoB64){ $('#errHoja').textContent='Falta la foto'; return; }
-  if(fotoB64){ datos.foto=fotoB64; datos.recortar=$('#recortar').checked; }
-  $('#cargandoTxt').textContent= fotoB64&&datos.recortar ? 'Quitando el fondo… (puede tardar unos segundos)' : 'Guardando…';
-  $('#cargando').classList.remove('oculto');
+  $('#cargandoTxt').textContent='Guardando…'; $('#cargando').classList.remove('oculto');
   try{
-    const p= editando ? await api('/admin/productos/'+editando.id,{method:'PUT',body:JSON.stringify(datos)})
-                      : await api('/admin/productos',{method:'POST',body:JSON.stringify(datos)});
-    if(editando) Object.assign(editando,p); else prods.unshift(p);
+    const campos={}; for(const [k,el] of Object.entries({n:'#fN',marca:'#fMarca',modelo:'#fModelo',cat:'#fCat',precio:'#fPrecio',stock:'#fStock',detalle:'#fDetalle',desc:'#fDesc',sello:'#fSello'})) campos[k]=limpiar(k,$(el).value.trim());
+    if(!campos.n) throw new Error('Ponle un nombre');
+    if(editando){
+      const id=editando.id;
+      if(fotoB64){ await setDoc(doc(db,'fotos',id),{data:fotoB64}); FS[id]=fotoB64; campos.img=`fs:${id}?v=${Date.now()}`; campos.tipo='foto'; campos.w=.8; campos.esfera={x:.5,y:.5,r:.3}; }
+      const p=await modificar(lista=>{ const x=lista.find(q=>q.id===id); if(!x) throw new Error('Ese producto ya no existe'); Object.assign(x,campos); return x; });
+      Object.assign(editando,p);
+    }else{
+      const base='n-'+slug(campos.n), ids=new Set(prods.map(p=>p.id)); let id=base,k=2; while(ids.has(id)) id=`${base}-${k++}`;
+      await setDoc(doc(db,'fotos',id),{data:fotoB64}); FS[id]=fotoB64;
+      const p={id,...campos,marca:campos.marca||campos.cat,desc:campos.desc||campos.n,img:`fs:${id}`,tipo:'foto',w:.8,esfera:{x:.5,y:.5,r:.3},visible:true};
+      await modificar(lista=>{ p.orden=Math.min(0,...lista.map(q=>q.orden||0))-1; lista.push(p); });
+      prods.unshift(p);
+    }
     cerrarHoja(); pintar(); aviso(editando?'Cambios guardados':'Producto agregado al catálogo');
-  }catch(er){ $('#errHoja').textContent=er.message; }
+  }catch(er){ $('#errHoja').textContent=mensaje(er); }
   $('#cargando').classList.add('oculto');
 });
 $('#borrar').addEventListener('click',async()=>{
   if(!editando||!confirm(`¿Borrar "${editando.n}" del catálogo? Si solo quieres esconderlo, usa el interruptor "Visible".`)) return;
-  try{ await api('/admin/productos/'+editando.id,{method:'DELETE'}); prods=prods.filter(p=>p!==editando); cerrarHoja(); pintar(); aviso('Producto borrado'); }
-  catch(er){ $('#errHoja').textContent=er.message; }
+  try{
+    const id=editando.id;
+    await modificar(lista=>{ const i=lista.findIndex(q=>q.id===id); if(i>=0) lista.splice(i,1); });
+    if(String(editando.img).startsWith('fs:')) await deleteDoc(doc(db,'fotos',id)).catch(()=>{});
+    prods=prods.filter(p=>p!==editando); cerrarHoja(); pintar(); aviso('Producto borrado');
+  }catch(er){ $('#errHoja').textContent=mensaje(er); }
 });
-
-if(token) entrar();
 </script>
 </body>
 </html>
