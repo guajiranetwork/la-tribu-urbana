@@ -57,6 +57,7 @@ main{padding:12px 14px 120px;max-width:900px;margin:0 auto}
 .prod.apagado{opacity:.5}
 .prod .foto{width:72px;height:88px;border-radius:12px;background:#0b0908 center/contain no-repeat;position:relative}
 .prod .foto.marco{background-size:cover;border:3px solid #000}
+.prod .foto.subida{background-size:contain}
 .prod .nom{font-weight:700;line-height:1.2}
 .prod .mk{font-size:11px;letter-spacing:.2em;color:var(--laton);text-transform:uppercase}
 .prod .controles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -204,16 +205,34 @@ async function cargarFotos(lista){
   const ids=[...new Set(lista.filter(p=>String(p.img).startsWith('fs:')).map(p=>fsId(p.img)))].filter(i=>!FS[i]);
   await Promise.all(ids.map(async i=>{ const d=await getDoc(doc(db,'fotos',i)); if(d.exists()) FS[i]=d.data().data; }));
 }
-/* foto: se achica en el teléfono a webp de máx. 700 px (cabe en un documento de Firestore) */
+/* foto: se sube TAL CUAL (sin recortar ni enmarcar), solo se achica a máx. 1000 px para que quepa en Firestore.
+   Si la foto trae fondo transparente (PNG ya recortado), el producto flota como los demás. */
 async function prepararFoto(file){
   const url=URL.createObjectURL(file); const im=new Image(); await new Promise((r,x)=>{im.onload=r; im.onerror=x; im.src=url;});
-  const W=im.width,H=im.height, obj=4/5; let sx=0,sy=0,sw=W,sh=H;
-  if(W/H>obj){ sw=H*obj; sx=(W-sw)/2; } else { sh=W/obj; sy=(H-sh)/2; }   // encuadre 4:5 como el resto
-  const c=document.createElement('canvas'); c.width=640; c.height=800;
-  c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,640,800);
-  let q=.8, d=c.toDataURL('image/webp',q); while(d.length>700000&&q>.4){ q-=.1; d=c.toDataURL('image/webp',q); }
-  if(!d.startsWith('data:image/webp')) d=c.toDataURL('image/jpeg',.8);
-  return d;
+  let lado=1000, res;
+  while(true){
+    const k=Math.min(1,lado/Math.max(im.width,im.height)), c=document.createElement('canvas');
+    c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+    const x=c.getContext('2d'); x.drawImage(im,0,0,c.width,c.height);
+    // ¿tiene transparencia?
+    const px=x.getImageData(0,0,c.width,c.height).data; let transp=0; for(let i=3;i<px.length;i+=16) if(px[i]<200) transp++;
+    const conAlfa= transp/(px.length/16) > .02;
+    let d=c.toDataURL('image/webp',.82);
+    if(!d.startsWith('data:image/webp')) d= conAlfa ? c.toDataURL('image/png') : c.toDataURL('image/jpeg',.85);   // iPhone no hace webp
+    res={data:d, conAlfa, w:+(c.width/c.height).toFixed(3), esfera: conAlfa? esferaDe(px,c.width,c.height) : {x:.5,y:.45,r:.28}};
+    if(d.length<850000 || lado<=500) break;
+    lado-=150;
+  }
+  URL.revokeObjectURL(url); return res;
+}
+/* centro y radio de la caja del reloj a partir de la transparencia (para la esfera gigante de fondo) */
+function esferaDe(px,w,h){
+  let mejor=0, fy=Math.round(h/2), x0=0, x1=w;
+  for(let y=Math.round(h*.25); y<Math.round(h*.75); y++){
+    let a=-1,b=-1; for(let x=0;x<w;x++){ if(px[(y*w+x)*4+3]>128){ if(a<0)a=x; b=x; } }
+    if(a>=0 && b-a>mejor){ mejor=b-a; fy=y; x0=a; x1=b; }
+  }
+  return {x:+(((x0+x1)/2)/w).toFixed(3), y:+(fy/h).toFixed(3), r:+((mejor*.42)/h).toFixed(3)};
 }
 function slug(t){ return (t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40))||'producto'; }
 
@@ -247,7 +266,7 @@ function pintar(){
 }
 function fila(p){
   return `<article class="prod ${p.visible===false?'apagado':''}" data-id="${p.id}">
-    <div class="foto ${p.tipo==='foto'?'marco':''}" style="background-image:url('${fotoSrc(p)}')"></div>
+    <div class="foto ${p.tipo==='foto'?'marco':p.tipo==='subida'?'subida':''}" style="background-image:url('${fotoSrc(p)}')"></div>
     <div>
       <div class="mk">${esc(p.marca)}${p.modelo&&p.modelo!==p.marca?' · '+esc(p.modelo):''}</div><div class="nom">${esc(p.n)}</div>
       <div class="controles">
@@ -313,7 +332,7 @@ $('#nuevo').addEventListener('click',()=>abrirHoja(null));
 $('#cancelar').addEventListener('click',cerrarHoja); $('#velo').addEventListener('click',cerrarHoja);
 $('#archivo').addEventListener('change',async e=>{
   const f=e.target.files[0]; if(!f) return;
-  try{ fotoB64=await prepararFoto(f); const s=$('#subir'); s.classList.add('con'); s.style.backgroundImage=`url(${fotoB64})`; }
+  try{ fotoB64=await prepararFoto(f); const s=$('#subir'); s.classList.add('con'); s.style.backgroundImage=`url(${fotoB64.data})`; }
   catch(er){ $('#errHoja').textContent='No se pudo leer esa foto'; }
 });
 $('#hoja').addEventListener('submit',async e=>{
@@ -325,13 +344,13 @@ $('#hoja').addEventListener('submit',async e=>{
     if(!campos.n) throw new Error('Ponle un nombre');
     if(editando){
       const id=editando.id;
-      if(fotoB64){ await setDoc(doc(db,'fotos',id),{data:fotoB64}); FS[id]=fotoB64; campos.img=`fs:${id}?v=${Date.now()}`; campos.tipo='foto'; campos.w=.8; campos.esfera={x:.5,y:.5,r:.3}; }
+      if(fotoB64){ await setDoc(doc(db,'fotos',id),{data:fotoB64.data}); FS[id]=fotoB64.data; campos.img=`fs:${id}?v=${Date.now()}`; campos.tipo=fotoB64.conAlfa?'recorte':'subida'; campos.w=fotoB64.w; campos.esfera=fotoB64.esfera; }
       const p=await modificar(lista=>{ const x=lista.find(q=>q.id===id); if(!x) throw new Error('Ese producto ya no existe'); Object.assign(x,campos); return x; });
       Object.assign(editando,p);
     }else{
       const base='n-'+slug(campos.n), ids=new Set(prods.map(p=>p.id)); let id=base,k=2; while(ids.has(id)) id=`${base}-${k++}`;
-      await setDoc(doc(db,'fotos',id),{data:fotoB64}); FS[id]=fotoB64;
-      const p={id,...campos,marca:campos.marca||campos.cat,desc:campos.desc||campos.n,img:`fs:${id}`,tipo:'foto',w:.8,esfera:{x:.5,y:.5,r:.3},visible:true};
+      await setDoc(doc(db,'fotos',id),{data:fotoB64.data}); FS[id]=fotoB64.data;
+      const p={id,...campos,marca:campos.marca||campos.cat,desc:campos.desc||campos.n,img:`fs:${id}`,tipo:fotoB64.conAlfa?'recorte':'subida',w:fotoB64.w,esfera:fotoB64.esfera,visible:true};
       await modificar(lista=>{ p.orden=Math.min(0,...lista.map(q=>q.orden||0))-1; lista.push(p); });
       prods.unshift(p);
     }

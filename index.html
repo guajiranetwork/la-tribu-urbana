@@ -482,6 +482,11 @@ header.solido{background:rgba(16,12,9,.78);border-color:rgba(255,255,255,.1)}
 .sec-modelo span{font-family:Anton;font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;color:#f2f0ec;letter-spacing:.02em;line-height:1}
 .sec-modelo em{font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--laton)}
 .sec-modelo small{margin-left:auto;font-size:12px;color:#bdb6ae}
+/* ===== fotos subidas desde el panel: tal cual, sin recorte ni marco ===== */
+.subida{border-radius:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.75)}
+.tarjeta .rw img.subida{object-fit:contain;max-width:100%}
+.det-reloj .foto.subida{height:min(70svh,640px);width:auto;max-width:100%;object-fit:contain}
+@media (max-width:860px){ .det-reloj .foto.subida{height:auto;max-height:52svh} }
 /* ===== productos con foto completa: marco negro ===== */
 .enmarcada{border:5px solid #0b0b0b;border-radius:16px;background:#0b0b0b;box-shadow:0 18px 40px -14px rgba(0,0,0,.75)}
 .tarjeta.es-foto .escena::before,.tarjeta.es-foto .escena::after{display:none}
@@ -651,7 +656,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOVIL = matchMedia('(max-width:860px),(pointer:coarse)').matches;
 const dinero = v => v==null ? 'Consultar' : TIENDA.moneda + Number(v).toLocaleString('es-VE');
 const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const foto = (p,cls='foto') => `<img class="${cls}${p.tipo==='foto'?' enmarcada':''}" src="${p.img}" alt="${esc(p.marca+' '+p.n)}" draggable="false" loading="lazy" decoding="async">`;
+const foto = (p,cls='foto') => `<img class="${cls}${p.tipo==='foto'?' enmarcada':p.tipo==='subida'?' subida':''}" src="${p.img}" alt="${esc(p.marca+' '+p.n)}" draggable="false" loading="lazy" decoding="async">`;
 /* esfera gigante: escala la foto para que la esfera ocupe ~84% del cuadro */
 function esferaHTML(p){
   const {x,y,r}=p.esfera, h=42/r, w=h*(p.w||0.53);
@@ -735,7 +740,7 @@ function bucle(){
 let irCatalogo=false, filtro='Todos', vista='inicio', actual=null, scrollGuardado=0, origenHero=false;
 
 function tarjetaHTML(p,i){
-  return `<article class="tarjeta${p.tipo==='foto'?' es-foto':''}${p.cat&&p.cat!=='Relojes'?' es-acc':''}" data-id="${p.id}" style="--d:${i%4}" data-hover>
+  return `<article class="tarjeta${p.tipo==='foto'||p.tipo==='subida'?' es-foto':''}${p.cat&&p.cat!=='Relojes'?' es-acc':''}" data-id="${p.id}" style="--d:${i%4}" data-hover>
     <div class="cuerpo">
       <div class="escena"><div class="brillo"></div>${selloDe(p)?`<span class="sello${agotado(p)?' agot':''}">${esc(selloDe(p))}</span>`:''}
         <div class="rw" data-vt="reloj">${foto(p,'')}</div></div>
