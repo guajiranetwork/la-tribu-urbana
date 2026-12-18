@@ -129,7 +129,7 @@
   "n": "Submariner bicolor",
   "detalle": "Esfera negra, acero y oro",
   "desc": "Submariner bicolor de Rolex. Esfera negra, acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-000.webp?v=1797560380",
+  "img": "inv/reloj-000.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.64,
   "esfera": {
@@ -213,13 +213,13 @@
   "n": "Daytona champagne",
   "detalle": "Cronógrafo bicolor",
   "desc": "Daytona champagne de Rolex. Cronógrafo bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-004.webp",
+  "img": "inv/reloj-004.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.659,
   "esfera": {
-   "x": 0.497,
-   "y": 0.391,
-   "r": 0.275
+   "x": 0.499,
+   "y": 0.392,
+   "r": 0.277
   },
   "precio": null,
   "stock": null,
@@ -234,12 +234,12 @@
   "n": "Open Heart azul",
   "detalle": "Automático, corazón abierto",
   "desc": "Open Heart azul de Rolex. Automático, corazón abierto. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-005.webp",
+  "img": "inv/reloj-005.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.682,
   "esfera": {
    "x": 0.499,
-   "y": 0.321,
+   "y": 0.337,
    "r": 0.286
   },
   "precio": null,
@@ -276,12 +276,12 @@
   "n": "Daytona Panda",
   "detalle": "Esfera blanca, subesferas negras",
   "desc": "Daytona Panda de Rolex. Esfera blanca, subesferas negras. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-007.webp",
+  "img": "inv/reloj-007.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.626,
   "esfera": {
    "x": 0.496,
-   "y": 0.423,
+   "y": 0.431,
    "r": 0.261
   },
   "precio": null,
@@ -297,13 +297,13 @@
   "n": "Daytona negro",
   "detalle": "Esfera negra, acero",
   "desc": "Daytona negro de Rolex. Esfera negra, acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-008.webp",
+  "img": "inv/reloj-008.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.621,
+  "w": 0.622,
   "esfera": {
-   "x": 0.498,
-   "y": 0.348,
-   "r": 0.26
+   "x": 0.499,
+   "y": 0.354,
+   "r": 0.261
   },
   "precio": null,
   "stock": null,
@@ -339,13 +339,13 @@
   "n": "Open Heart gris bicolor",
   "detalle": "Automático, acero y oro",
   "desc": "Open Heart gris bicolor de Rolex. Automático, acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-010.webp",
+  "img": "inv/reloj-010.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.68,
   "esfera": {
-   "x": 0.496,
-   "y": 0.419,
-   "r": 0.284
+   "x": 0.499,
+   "y": 0.426,
+   "r": 0.286
   },
   "precio": null,
   "stock": null,
@@ -381,13 +381,13 @@
   "n": "Yacht-Master plata",
   "detalle": "Esfera plateada, acero",
   "desc": "Yacht-Master plata de Rolex. Esfera plateada, acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-012.webp",
+  "img": "inv/reloj-012.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.671,
+  "w": 0.67,
   "esfera": {
-   "x": 0.506,
+   "x": 0.505,
    "y": 0.478,
-   "r": 0.275
+   "r": 0.278
   },
   "precio": null,
   "stock": null,
@@ -402,13 +402,13 @@
   "n": "Yacht-Master negro",
   "detalle": "Esfera negra, acero",
   "desc": "Yacht-Master negro de Rolex. Esfera negra, acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-013.webp",
+  "img": "inv/reloj-013.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.663,
   "esfera": {
-   "x": 0.501,
+   "x": 0.504,
    "y": 0.48,
-   "r": 0.244
+   "r": 0.276
   },
   "precio": null,
   "stock": null,
@@ -423,13 +423,13 @@
   "n": "GMT-Master Batman",
   "detalle": "Bisel azul y negro",
   "desc": "GMT-Master Batman de Rolex. Bisel azul y negro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-014.webp",
+  "img": "inv/reloj-014.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.69,
   "esfera": {
-   "x": 0.501,
-   "y": 0.431,
-   "r": 0.286
+   "x": 0.503,
+   "y": 0.432,
+   "r": 0.287
   },
   "precio": null,
   "stock": null,
@@ -444,13 +444,13 @@
   "n": "Open Heart champagne",
   "detalle": "Bicolor, corazón abierto",
   "desc": "Open Heart champagne de Rolex. Bicolor, corazón abierto. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-015.webp",
+  "img": "inv/reloj-015.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.662,
   "esfera": {
-   "x": 0.499,
-   "y": 0.451,
-   "r": 0.275
+   "x": 0.501,
+   "y": 0.47,
+   "r": 0.277
   },
   "precio": null,
   "stock": null,
@@ -465,13 +465,13 @@
   "n": "Daytona negro bicolor",
   "detalle": "Cronógrafo, acero y oro",
   "desc": "Daytona negro bicolor de Rolex. Cronógrafo, acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-016.webp",
+  "img": "inv/reloj-016.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.603,
   "esfera": {
-   "x": 0.497,
-   "y": 0.484,
-   "r": 0.252
+   "x": 0.499,
+   "y": 0.483,
+   "r": 0.253
   },
   "precio": null,
   "stock": null,
@@ -528,13 +528,13 @@
   "n": "Submariner verde bicolor",
   "detalle": "Acero y oro",
   "desc": "Submariner verde bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-019.webp",
+  "img": "inv/reloj-019.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.606,
   "esfera": {
-   "x": 0.498,
-   "y": 0.295,
-   "r": 0.252
+   "x": 0.501,
+   "y": 0.321,
+   "r": 0.254
   },
   "precio": null,
   "stock": null,
@@ -549,13 +549,13 @@
   "n": "Yacht-Master plata II",
   "detalle": "Esfera plateada",
   "desc": "Yacht-Master plata II de Rolex. Esfera plateada. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-020.webp",
+  "img": "inv/reloj-020.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.664,
   "esfera": {
-   "x": 0.501,
-   "y": 0.472,
-   "r": 0.275
+   "x": 0.503,
+   "y": 0.473,
+   "r": 0.276
   },
   "precio": null,
   "stock": null,
@@ -864,12 +864,12 @@
   "n": "Datejust azul",
   "detalle": "Esfera azul, Jubilee",
   "desc": "Datejust azul de Rolex. Esfera azul, Jubilee. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-035.webp",
+  "img": "inv/reloj-035.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.591,
+  "w": 0.589,
   "esfera": {
-   "x": 0.498,
-   "y": 0.379,
+   "x": 0.5,
+   "y": 0.378,
    "r": 0.247
   },
   "precio": null,
@@ -885,13 +885,13 @@
   "n": "Datejust negro",
   "detalle": "Caja negra, esfera plateada",
   "desc": "Datejust negro de Rolex. Caja negra, esfera plateada. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-036.webp",
+  "img": "inv/reloj-036.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.594,
+  "w": 0.593,
   "esfera": {
-   "x": 0.454,
-   "y": 0.396,
-   "r": 0.227
+   "x": 0.499,
+   "y": 0.402,
+   "r": 0.249
   },
   "precio": null,
   "stock": null,
@@ -948,12 +948,12 @@
   "n": "Datejust blanco",
   "detalle": "Esfera blanca",
   "desc": "Datejust blanco de Rolex. Esfera blanca. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-039.webp?v=1797560380",
+  "img": "inv/reloj-039.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.527,
   "esfera": {
    "x": 0.499,
-   "y": 0.458,
+   "y": 0.46,
    "r": 0.221
   },
   "precio": null,
@@ -969,13 +969,13 @@
   "n": "Datejust champagne",
   "detalle": "Bicolor, esfera champagne",
   "desc": "Datejust champagne de Rolex. Bicolor, esfera champagne. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-040.webp",
+  "img": "inv/reloj-040.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.618,
+  "w": 0.62,
   "esfera": {
-   "x": 0.497,
-   "y": 0.489,
-   "r": 0.257
+   "x": 0.5,
+   "y": 0.479,
+   "r": 0.258
   },
   "precio": null,
   "stock": null,
@@ -1011,12 +1011,12 @@
   "n": "Datejust gris",
   "detalle": "Esfera gris oscuro",
   "desc": "Datejust gris de Rolex. Esfera gris oscuro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-042.webp",
+  "img": "inv/reloj-042.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.563,
   "esfera": {
-   "x": 0.503,
-   "y": 0.472,
+   "x": 0.501,
+   "y": 0.494,
    "r": 0.235
   },
   "precio": null,
@@ -1032,13 +1032,13 @@
   "n": "Datejust salmón",
   "detalle": "Esfera salmón",
   "desc": "Datejust salmón de Rolex. Esfera salmón. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-043.webp?v=1797560380",
+  "img": "inv/reloj-043.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.577,
   "esfera": {
-   "x": 0.496,
-   "y": 0.433,
-   "r": 0.241
+   "x": 0.499,
+   "y": 0.454,
+   "r": 0.242
   },
   "precio": null,
   "stock": null,
@@ -1074,13 +1074,13 @@
   "n": "Datejust verde oliva",
   "detalle": "Esfera verde oliva",
   "desc": "Datejust verde oliva de Rolex. Esfera verde oliva. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-045.webp",
+  "img": "inv/reloj-045.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.564,
   "esfera": {
-   "x": 0.496,
-   "y": 0.52,
-   "r": 0.236
+   "x": 0.499,
+   "y": 0.522,
+   "r": 0.237
   },
   "precio": null,
   "stock": null,
@@ -1095,12 +1095,12 @@
   "n": "Datejust plata bicolor",
   "detalle": "Acero y oro",
   "desc": "Datejust plata bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-046.webp",
+  "img": "inv/reloj-046.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.624,
+  "w": 0.626,
   "esfera": {
-   "x": 0.5,
-   "y": 0.429,
+   "x": 0.501,
+   "y": 0.43,
    "r": 0.261
   },
   "precio": null,
@@ -1116,13 +1116,13 @@
   "n": "Datejust diamantes",
   "detalle": "Esfera plateada con diamantes",
   "desc": "Datejust diamantes de Rolex. Esfera plateada con diamantes. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-047.webp",
+  "img": "inv/reloj-047.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.608,
   "esfera": {
-   "x": 0.496,
-   "y": 0.448,
-   "r": 0.25
+   "x": 0.5,
+   "y": 0.473,
+   "r": 0.255
   },
   "precio": null,
   "stock": null,
@@ -1137,12 +1137,12 @@
   "n": "Datejust salmón II",
   "detalle": "Esfera salmón",
   "desc": "Datejust salmón II de Rolex. Esfera salmón. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-048.webp",
+  "img": "inv/reloj-048.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.607,
+  "w": 0.606,
   "esfera": {
-   "x": 0.5,
-   "y": 0.441,
+   "x": 0.501,
+   "y": 0.453,
    "r": 0.253
   },
   "precio": null,
@@ -1179,13 +1179,13 @@
   "n": "Datejust negro oliva",
   "detalle": "Caja negra, esfera oliva",
   "desc": "Datejust negro oliva de Rolex. Caja negra, esfera oliva. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-050.webp",
+  "img": "inv/reloj-050.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.68,
   "esfera": {
-   "x": 0.498,
-   "y": 0.439,
-   "r": 0.285
+   "x": 0.499,
+   "y": 0.44,
+   "r": 0.286
   },
   "precio": null,
   "stock": null,
@@ -1221,12 +1221,12 @@
   "n": "Datejust gris bicolor",
   "detalle": "Acero y oro",
   "desc": "Datejust gris bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-052.webp?v=1797560380",
+  "img": "inv/reloj-052.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.573,
   "esfera": {
    "x": 0.499,
-   "y": 0.573,
+   "y": 0.582,
    "r": 0.241
   },
   "precio": null,
@@ -1242,13 +1242,13 @@
   "n": "Datejust verde II",
   "detalle": "Esfera verde",
   "desc": "Datejust verde II de Rolex. Esfera verde. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-053.webp",
+  "img": "inv/reloj-053.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.591,
   "esfera": {
-   "x": 0.503,
-   "y": 0.475,
-   "r": 0.246
+   "x": 0.501,
+   "y": 0.483,
+   "r": 0.247
   },
   "precio": null,
   "stock": null,
@@ -1284,12 +1284,12 @@
   "n": "Datejust oliva bicolor",
   "detalle": "Acero y oro",
   "desc": "Datejust oliva bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-055.webp?v=1797560380",
+  "img": "inv/reloj-055.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.604,
   "esfera": {
    "x": 0.499,
-   "y": 0.376,
+   "y": 0.377,
    "r": 0.254
   },
   "precio": null,
@@ -1326,13 +1326,13 @@
   "n": "Datejust gris oscuro bicolor",
   "detalle": "Acero y oro",
   "desc": "Datejust gris oscuro bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-057.webp",
+  "img": "inv/reloj-057.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.535,
   "esfera": {
-   "x": 0.499,
-   "y": 0.422,
-   "r": 0.223
+   "x": 0.501,
+   "y": 0.415,
+   "r": 0.224
   },
   "precio": null,
   "stock": null,
@@ -1347,13 +1347,13 @@
   "n": "Datejust azul hielo II",
   "detalle": "Esfera azul hielo",
   "desc": "Datejust azul hielo II de Rolex. Esfera azul hielo. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-058.webp",
+  "img": "inv/reloj-058.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.598,
   "esfera": {
-   "x": 0.499,
-   "y": 0.448,
-   "r": 0.249
+   "x": 0.501,
+   "y": 0.474,
+   "r": 0.25
   },
   "precio": null,
   "stock": null,
@@ -1368,13 +1368,13 @@
   "n": "Datejust gris rosa",
   "detalle": "Bicolor oro rosa",
   "desc": "Datejust gris rosa de Rolex. Bicolor oro rosa. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-059.webp",
+  "img": "inv/reloj-059.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.54,
+  "w": 0.537,
   "esfera": {
    "x": 0.499,
-   "y": 0.499,
-   "r": 0.227
+   "y": 0.506,
+   "r": 0.226
   },
   "precio": null,
   "stock": null,
@@ -1389,12 +1389,12 @@
   "n": "Datejust champagne II",
   "detalle": "Bicolor",
   "desc": "Datejust champagne II de Rolex. Bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-060.webp?v=1797560380",
+  "img": "inv/reloj-060.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.572,
   "esfera": {
    "x": 0.501,
-   "y": 0.489,
+   "y": 0.491,
    "r": 0.239
   },
   "precio": null,
@@ -1410,12 +1410,12 @@
   "n": "Datejust plata rosa",
   "detalle": "Esfera plata",
   "desc": "Datejust plata rosa de Rolex. Esfera plata. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-061.webp?v=1797560380",
+  "img": "inv/reloj-061.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.563,
   "esfera": {
    "x": 0.499,
-   "y": 0.372,
+   "y": 0.383,
    "r": 0.236
   },
   "precio": null,
@@ -1431,13 +1431,13 @@
   "n": "Datejust oro champagne",
   "detalle": "Oro, esfera champagne",
   "desc": "Datejust oro champagne de Rolex. Oro, esfera champagne. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-062.webp",
+  "img": "inv/reloj-062.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.59,
   "esfera": {
-   "x": 0.498,
-   "y": 0.41,
-   "r": 0.242
+   "x": 0.501,
+   "y": 0.446,
+   "r": 0.246
   },
   "precio": null,
   "stock": null,
@@ -1452,13 +1452,13 @@
   "n": "Datejust negro PVD",
   "detalle": "Caja y brazalete negro",
   "desc": "Datejust negro PVD de Rolex. Caja y brazalete negro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-063.webp",
+  "img": "inv/reloj-063.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.588,
   "esfera": {
-   "x": 0.495,
-   "y": 0.506,
-   "r": 0.246
+   "x": 0.498,
+   "y": 0.508,
+   "r": 0.247
   },
   "precio": null,
   "stock": null,
@@ -1494,13 +1494,13 @@
   "n": "Datejust blanco bicolor",
   "detalle": "Acero y oro",
   "desc": "Datejust blanco bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-065.webp",
+  "img": "inv/reloj-065.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.601,
   "esfera": {
-   "x": 0.496,
+   "x": 0.499,
    "y": 0.45,
-   "r": 0.251
+   "r": 0.252
   },
   "precio": null,
   "stock": null,
@@ -1536,13 +1536,13 @@
   "n": "Datejust negro madreperla",
   "detalle": "Caja negra",
   "desc": "Datejust negro madreperla de Rolex. Caja negra. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-067.webp",
+  "img": "inv/reloj-067.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.571,
   "esfera": {
-   "x": 0.499,
+   "x": 0.501,
    "y": 0.537,
-   "r": 0.237
+   "r": 0.238
   },
   "precio": null,
   "stock": null,
@@ -1557,13 +1557,13 @@
   "n": "Datejust acero negro",
   "detalle": "Esfera negra",
   "desc": "Datejust acero negro de Rolex. Esfera negra. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-068.webp?v=1797560380",
+  "img": "inv/reloj-068.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.546,
   "esfera": {
-   "x": 0.496,
-   "y": 0.443,
-   "r": 0.228
+   "x": 0.499,
+   "y": 0.426,
+   "r": 0.229
   },
   "precio": null,
   "stock": null,
@@ -1578,12 +1578,12 @@
   "n": "Datejust negro bicolor",
   "detalle": "Acero y oro",
   "desc": "Datejust negro bicolor de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-069.webp?v=1797560380",
+  "img": "inv/reloj-069.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.563,
   "esfera": {
    "x": 0.499,
-   "y": 0.517,
+   "y": 0.518,
    "r": 0.236
   },
   "precio": null,
@@ -1599,12 +1599,12 @@
   "n": "Datejust acero plata",
   "detalle": "Esfera plateada",
   "desc": "Datejust acero plata de Rolex. Esfera plateada. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-070.webp",
+  "img": "inv/reloj-070.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.509,
   "esfera": {
    "x": 0.499,
-   "y": 0.466,
+   "y": 0.472,
    "r": 0.214
   },
   "precio": null,
@@ -1620,12 +1620,12 @@
   "n": "Datejust todo negro",
   "detalle": "Caja y esfera negra",
   "desc": "Datejust todo negro de Rolex. Caja y esfera negra. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-071.webp?v=1797560380",
+  "img": "inv/reloj-071.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.582,
   "esfera": {
    "x": 0.499,
-   "y": 0.507,
+   "y": 0.509,
    "r": 0.244
   },
   "precio": null,
@@ -1662,13 +1662,13 @@
   "n": "Datejust oro rosa blanco",
   "detalle": "Esfera blanca",
   "desc": "Datejust oro rosa blanco de Rolex. Esfera blanca. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-073.webp",
+  "img": "inv/reloj-073.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.587,
   "esfera": {
-   "x": 0.499,
-   "y": 0.481,
-   "r": 0.244
+   "x": 0.5,
+   "y": 0.467,
+   "r": 0.246
   },
   "precio": null,
   "stock": null,
@@ -1704,13 +1704,13 @@
   "n": "Datejust blanco bicolor II",
   "detalle": "Acero y oro",
   "desc": "Datejust blanco bicolor II de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-075.webp",
+  "img": "inv/reloj-075.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.638,
   "esfera": {
-   "x": 0.499,
-   "y": 0.476,
-   "r": 0.265
+   "x": 0.501,
+   "y": 0.478,
+   "r": 0.267
   },
   "precio": null,
   "stock": null,
@@ -1725,12 +1725,12 @@
   "n": "Day-Date champagne II",
   "detalle": "Oro",
   "desc": "Day-Date champagne II de Rolex. Oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-076.webp?v=1797560380",
+  "img": "inv/reloj-076.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.598,
   "esfera": {
-   "x": 0.5,
-   "y": 0.44,
+   "x": 0.499,
+   "y": 0.442,
    "r": 0.251
   },
   "precio": null,
@@ -1746,7 +1746,7 @@
   "n": "Datejust champagne III",
   "detalle": "Bicolor",
   "desc": "Datejust champagne III de Rolex. Bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-077.webp?v=1797560380",
+  "img": "inv/reloj-077.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.6,
   "esfera": {
@@ -2397,12 +2397,12 @@
   "n": "Cronógrafo negro",
   "detalle": "Acero",
   "desc": "Cronógrafo negro de Curren. Acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-108.webp?v=1797560380",
+  "img": "inv/reloj-108.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.784,
   "esfera": {
    "x": 0.499,
-   "y": 0.477,
+   "y": 0.479,
    "r": 0.329
   },
   "precio": null,
@@ -2418,12 +2418,12 @@
   "n": "Cronógrafo azul",
   "detalle": "Acero",
   "desc": "Cronógrafo azul de Curren. Acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-109.webp?v=1797560380",
+  "img": "inv/reloj-109.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.986,
   "esfera": {
    "x": 0.496,
-   "y": 0.418,
+   "y": 0.42,
    "r": 0.412
   },
   "precio": null,
@@ -2922,13 +2922,13 @@
   "n": "GMT-Master plata",
   "detalle": "Esfera plateada",
   "desc": "GMT-Master plata de Rolex. Esfera plateada. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-133.webp",
-  "tipo": "recorte",
-  "w": 0.787,
+  "img": "inv/reloj-133.webp?v=1797561341",
+  "tipo": "foto",
+  "w": 0.8,
   "esfera": {
-   "x": 0.436,
-   "y": 0.427,
-   "r": 0.289
+   "x": 0.5,
+   "y": 0.5,
+   "r": 0.3
   },
   "precio": null,
   "stock": null,
@@ -2943,7 +2943,7 @@
   "n": "GMT-Master Pepsi",
   "detalle": "Bisel rojo y azul",
   "desc": "GMT-Master Pepsi de Rolex. Bisel rojo y azul. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-134.webp",
+  "img": "inv/reloj-134.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.63,
   "esfera": {
@@ -2964,12 +2964,12 @@
   "n": "GMT-Master Coca-Cola",
   "detalle": "Bicolor, bisel rojo y negro",
   "desc": "GMT-Master Coca-Cola de Rolex. Bicolor, bisel rojo y negro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-135.webp",
+  "img": "inv/reloj-135.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.748,
   "esfera": {
    "x": 0.499,
-   "y": 0.47,
+   "y": 0.472,
    "r": 0.312
   },
   "precio": null,
@@ -3006,13 +3006,13 @@
   "n": "GMT-Master bicolor azul",
   "detalle": "Acero y oro",
   "desc": "GMT-Master bicolor azul de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-137.webp",
+  "img": "inv/reloj-137.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.664,
   "esfera": {
-   "x": 0.5,
+   "x": 0.501,
    "y": 0.389,
-   "r": 0.277
+   "r": 0.276
   },
   "precio": null,
   "stock": null,
@@ -3048,13 +3048,13 @@
   "n": "GMT-Master Pepsi plata",
   "detalle": "Esfera plateada",
   "desc": "GMT-Master Pepsi plata de Rolex. Esfera plateada. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-139.webp",
+  "img": "inv/reloj-139.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.677,
   "esfera": {
    "x": 0.498,
-   "y": 0.319,
-   "r": 0.278
+   "y": 0.331,
+   "r": 0.281
   },
   "precio": null,
   "stock": null,
@@ -3090,12 +3090,12 @@
   "n": "Submariner azul",
   "detalle": "Bicolor",
   "desc": "Submariner azul de Rolex. Bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-141.webp",
+  "img": "inv/reloj-141.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.697,
   "esfera": {
    "x": 0.499,
-   "y": 0.517,
+   "y": 0.519,
    "r": 0.29
   },
   "precio": null,
@@ -3111,7 +3111,7 @@
   "n": "GMT-Master negro",
   "detalle": "Acero",
   "desc": "GMT-Master negro de Rolex. Acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-142.webp?v=1797560380",
+  "img": "inv/reloj-142.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.698,
   "esfera": {
@@ -3132,12 +3132,12 @@
   "n": "GMT-Master Sprite",
   "detalle": "Bisel verde y negro",
   "desc": "GMT-Master Sprite de Rolex. Bisel verde y negro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-143.webp?v=1797560380",
+  "img": "inv/reloj-143.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.691,
   "esfera": {
    "x": 0.501,
-   "y": 0.413,
+   "y": 0.414,
    "r": 0.289
   },
   "precio": null,
@@ -3153,12 +3153,12 @@
   "n": "Submariner bicolor II",
   "detalle": "Esfera negra",
   "desc": "Submariner bicolor II de Rolex. Esfera negra. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-144.webp",
+  "img": "inv/reloj-144.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.625,
   "esfera": {
    "x": 0.5,
-   "y": 0.405,
+   "y": 0.407,
    "r": 0.261
   },
   "precio": null,
@@ -3174,13 +3174,13 @@
   "n": "GMT-Master madreperla",
   "detalle": "Bicolor",
   "desc": "GMT-Master madreperla de Rolex. Bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-145.webp",
-  "tipo": "recorte",
-  "w": 0.798,
+  "img": "inv/reloj-145.webp?v=1797561341",
+  "tipo": "foto",
+  "w": 0.8,
   "esfera": {
-   "x": 0.429,
-   "y": 0.387,
-   "r": 0.288
+   "x": 0.5,
+   "y": 0.5,
+   "r": 0.3
   },
   "precio": null,
   "stock": null,
@@ -3195,12 +3195,12 @@
   "n": "GMT-Master bicolor negro II",
   "detalle": "Acero y oro",
   "desc": "GMT-Master bicolor negro II de Rolex. Acero y oro. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-146.webp",
+  "img": "inv/reloj-146.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.697,
   "esfera": {
    "x": 0.499,
-   "y": 0.479,
+   "y": 0.48,
    "r": 0.293
   },
   "precio": null,
@@ -3216,12 +3216,12 @@
   "n": "Submariner azul acero",
   "detalle": "Bisel azul",
   "desc": "Submariner azul acero de Rolex. Bisel azul. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-147.webp",
+  "img": "inv/reloj-147.webp?v=1797561341",
   "tipo": "recorte",
-  "w": 0.669,
+  "w": 0.779,
   "esfera": {
-   "x": 0.5,
-   "y": 0.411,
+   "x": 0.429,
+   "y": 0.419,
    "r": 0.279
   },
   "precio": null,
@@ -3237,7 +3237,7 @@
   "n": "Yacht-Master oro rosa",
   "detalle": "Correa de goma",
   "desc": "Yacht-Master oro rosa de Rolex. Correa de goma. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-148.webp",
+  "img": "inv/reloj-148.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.664,
   "esfera": {
@@ -3258,12 +3258,12 @@
   "n": "Yacht-Master negro",
   "detalle": "Caja negra, correa de goma",
   "desc": "Yacht-Master negro de Rolex. Caja negra, correa de goma. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-149.webp",
+  "img": "inv/reloj-149.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.643,
   "esfera": {
-   "x": 0.498,
-   "y": 0.44,
+   "x": 0.496,
+   "y": 0.443,
    "r": 0.269
   },
   "precio": null,
@@ -3279,13 +3279,13 @@
   "n": "Submariner negro",
   "detalle": "Acero",
   "desc": "Submariner negro de Rolex. Acero. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-150.webp",
+  "img": "inv/reloj-150.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.685,
   "esfera": {
    "x": 0.499,
-   "y": 0.465,
-   "r": 0.285
+   "y": 0.434,
+   "r": 0.288
   },
   "precio": null,
   "stock": null,
@@ -3300,13 +3300,13 @@
   "n": "Submariner verde oro",
   "detalle": "Bicolor",
   "desc": "Submariner verde oro de Rolex. Bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-151.webp",
-  "tipo": "recorte",
-  "w": 0.644,
+  "img": "inv/reloj-151.webp?v=1797561341",
+  "tipo": "foto",
+  "w": 0.8,
   "esfera": {
-   "x": 0.491,
-   "y": 0.305,
-   "r": 0.257
+   "x": 0.5,
+   "y": 0.5,
+   "r": 0.3
   },
   "precio": null,
   "stock": null,
@@ -3321,7 +3321,7 @@
   "n": "Submariner negro verde",
   "detalle": "Bicolor",
   "desc": "Submariner negro verde de Rolex. Bicolor. Disponible en la tienda La Tribu Urbana.",
-  "img": "inv/reloj-152.webp?v=1797560380",
+  "img": "inv/reloj-152.webp?v=1797561341",
   "tipo": "recorte",
   "w": 0.64,
   "esfera": {
