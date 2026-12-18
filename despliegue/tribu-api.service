@@ -1,0 +1,16 @@
+[Unit]
+Description=La Tribu Urbana: API del catalogo y panel (127.0.0.1:8797)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/proyectos/tribu-urbana/api
+ExecStart=/usr/bin/python3 servidor.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+MemoryMax=4G
+CPUQuota=250%
+
+[Install]
+WantedBy=multi-user.target

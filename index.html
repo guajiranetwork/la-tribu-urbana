@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Tribu Urbana · Relojes</title>
+<meta name="description" content="Catálogo de relojes La Tribu Urbana. Pide por WhatsApp.">
+<meta name="theme-color" content="#120d09">
+<link rel="preload" as="image" href="img/tienda-1920.webp" media="(min-width:861px)">
+<link rel="preload" as="image" href="img/tienda-movil.webp" media="(max-width:860px)">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#0b0b0b; --gris:#555553; --linea:rgba(0,0,0,.1);
+  --ease:cubic-bezier(.77,0,.175,1); --rebote:cubic-bezier(.34,1.3,.5,1); --suave:cubic-bezier(.23,1,.32,1); --cajon:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#d6d6d3;color:var(--tinta);font-family:'Space Grotesk',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:#0b0b0b;color:#f2f2f0}
+input{caret-color:#0b0b0b;font-size:16px}
+.pr,.cuenta,#cuenta,.cant span{font-variant-numeric:tabular-nums}
+button,a,.tarjeta{touch-action:manipulation}
+:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px;border-radius:999px}
+.tarjeta:focus-visible{border-radius:22px}
+footer :focus-visible,.marquesina :focus-visible{outline-color:#f2f2f0}
+/* respuesta al tocar: todo lo que se presiona se hunde un poco */
+.btn,.chip,.redondo,.pill,.volver,.btn-carrito,.cajon .x,.cant button,.var{transition-property:transform,background,color,border-color,box-shadow}
+.btn:active,.chip:active,.redondo:active,.pill:active,.volver:active,.btn-carrito:active,.cajon .x:active,.cant button:active{transform:scale(.97)!important;transition-duration:.12s}
+.tarjeta:active .cuerpo{transform:scale(.985);transition:transform .12s var(--suave)}
+body{min-height:100svh;overflow-x:hidden}
+body.bloqueado{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:none}
+
+/* ---------- fondo: estudio fotográfico (shader) ---------- */
+#bg{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
+.grano{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grano 1s steps(6) infinite}
+@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,6%)}100%{transform:translate(0,0)}}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:#050505;color:#f2f2f0;display:grid;place-items:center;cursor:pointer}
+#intro .centro{display:grid;justify-items:center;gap:22px}
+#intro .marco{position:relative;width:min(46vw,220px);aspect-ratio:1}
+#intro .marco img{width:100%;height:100%;border-radius:50%;opacity:0;transform:scale(.6) rotate(-25deg);filter:blur(10px);animation:logoEntra 1.1s var(--suave) .25s forwards}
+#intro .anillo{position:absolute;inset:-14px;animation:gira 6s linear infinite}
+#intro .anillo circle{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:760;stroke-dashoffset:760;animation:traza 1.6s var(--ease) forwards}
+@keyframes logoEntra{to{opacity:1;transform:none;filter:none}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+#intro h2{font-family:Anton;font-weight:400;font-size:clamp(28px,7vw,54px);letter-spacing:.06em;display:flex;overflow:hidden}
+#intro h2 span{display:inline-block;transform:translateY(110%);animation:sube .7s var(--suave) forwards;animation-delay:calc(.55s + var(--i)*.04s)}
+#intro .barra{width:160px;height:2px;background:rgba(255,255,255,.15);overflow:hidden}
+#intro .barra i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0);animation:carga 1.5s var(--ease) .3s forwards}
+@keyframes carga{to{transform:scaleX(1)}}
+@keyframes sube{to{transform:none}}
+
+/* ---------- cabecera ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(14px,4vw,40px);transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solido{background:rgba(232,232,229,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px);border-color:var(--linea);padding-block:9px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca img{width:46px;height:46px;border-radius:50%;transition:transform .8s var(--rebote);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.marca:hover img{transform:rotate(-20deg) scale(1.08)}
+.marca b{font-family:Anton;font-weight:400;font-size:20px;letter-spacing:.08em;line-height:.95}
+.marca b small{display:block;font-family:'Space Grotesk';font-size:11px;letter-spacing:.35em;color:var(--gris);font-weight:500}
+.btn-carrito{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);display:grid;place-items:center;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);transition:transform .3s var(--rebote),background .3s,color .3s}
+.btn-carrito:hover{background:#0b0b0b;color:#fff}
+.btn-carrito svg{width:21px;height:21px}
+.btn-carrito .cuenta{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#0b0b0b;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .3s var(--rebote),opacity .2s}
+.btn-carrito .cuenta.si{transform:scale(1);opacity:1}
+.btn-carrito.salta{animation:salta .5s var(--rebote)}
+@keyframes salta{40%{transform:scale(1.25) rotate(-8deg)}}
+
+.vista{display:none}
+.vista.activa{display:block}
+
+/* ---------- esfera gigante de fondo ---------- */
+.fondo-esfera{overflow:hidden;contain:paint;position:absolute;top:50%;right:-22svh;width:124svh;height:124svh;z-index:0;pointer-events:none;transform:translate(var(--px,0px),calc(-50% + var(--py,0px)));transition:right 1s var(--ease),width 1s var(--ease),height 1s var(--ease),transform .25s linear,opacity .8s}
+.fondo-esfera img{position:absolute;filter:blur(.6px) contrast(1.05) drop-shadow(0 50px 60px rgba(0,0,0,.35))}
+
+/* ---------- hero ---------- */
+.hero{overflow:hidden;min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:110px clamp(16px,5vw,70px) 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(226,226,223,.92) 0%,rgba(226,226,223,.7) 30%,rgba(226,226,223,0) 62%),linear-gradient(0deg,rgba(20,20,20,.35),transparent 22%)}
+.hero>*{position:relative;z-index:2}
+.hero>.fondo-esfera{position:absolute;z-index:0;opacity:0}
+body.listo .hero>.fondo-esfera{animation:esferaHero 1.8s var(--ease) .15s forwards}
+@keyframes esferaHero{from{opacity:0;scale:1.3;filter:blur(20px)}to{opacity:.55;scale:1;filter:none}}
+.hero h1{font-family:Anton;font-weight:400;line-height:.86;font-size:clamp(64px,12.5vw,184px);letter-spacing:.01em;text-transform:uppercase}
+.hero h1 .linea{display:block;overflow:hidden;padding:.16em .08em .12em;margin:-.16em -.08em -.08em}
+.hero h1 .linea span{display:inline-block;transform:translateY(120%) rotate(6deg);filter:blur(6px)}
+.hero h1 .hueca{color:transparent;-webkit-text-stroke:1.6px var(--tinta)}
+body.listo .hero h1 .linea span{animation:letra 1s var(--suave) forwards;animation-delay:calc(var(--i)*.045s + .1s)}
+@keyframes letra{to{transform:none;filter:none}}
+@keyframes aparece{from{opacity:0;transform:translateY(14px) rotate(-3deg)}to{opacity:1;transform:rotate(-3deg)}}
+.hero p.sub{margin:22px 0 30px;max-width:440px;color:#3b3b3a;font-size:clamp(15px,1.6vw,18px);line-height:1.5;opacity:0}
+body.listo .hero p.sub{animation:aparece2 .9s var(--suave) .7s forwards}
+@keyframes aparece2{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;opacity:0}
+body.listo .acciones{animation:aparece2 .9s var(--suave) .85s forwards}
+.btn{--x:0px;--y:0px;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;border:1px solid var(--tinta);transition:transform .35s var(--suave),color .35s;transform:translate(var(--x),var(--y))}
+.btn::before{content:"";position:absolute;inset:0;background:var(--tinta);border-radius:inherit;transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover{color:#fff}
+.btn:hover::before{transform:none}
+.btn.lleno{background:var(--tinta);color:#fff}
+.btn.lleno::before{background:#fff}
+.btn.lleno:hover{color:var(--tinta)}
+.btn svg{width:18px;height:18px}
+.btn .onda{position:absolute;border-radius:50%;background:rgba(127,127,127,.35);transform:scale(.2);animation:onda .6s ease-out forwards;pointer-events:none}
+@keyframes onda{to{transform:scale(4);opacity:0}}
+.escenario-hero{position:relative;display:grid;place-items:center;perspective:900px;opacity:0}
+body.listo .escenario-hero{animation:entraReloj 1.4s var(--suave) .35s forwards}
+@keyframes entraReloj{from{opacity:0;transform:translateY(60px) scale(.85)}to{opacity:1;transform:none}}
+.reloj-hero{position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--suave)}
+.reloj-hero .flota{animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.reloj-hero .foto{height:min(68svh,620px);width:auto}
+.reloj-hero .pista{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--gris);white-space:nowrap}
+.sombra-suelo{position:absolute;left:50%;bottom:-6%;width:70%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);filter:blur(8px);animation:sombra 6s ease-in-out infinite}
+@keyframes sombra{50%{transform:translateX(-50%) scale(.85);opacity:.7}}
+.foto{filter:drop-shadow(-18px 30px 26px rgba(0,0,0,.32)) drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.scroll-ind{position:absolute!important;left:50%;bottom:22px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:11px;letter-spacing:.35em;color:#3b3b3a}
+.scroll-ind i{width:1px;height:46px;background:linear-gradient(#3b3b3a,transparent);transform-origin:top;animation:cae 2s var(--ease) infinite}
+@keyframes cae{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- greca + marquesina ---------- */
+.greca{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 19H20V3H6V15H15V8H10V11' fill='none' stroke='black' stroke-width='2.2'/%3E%3Cpath d='M22 19H42V3H28V15H37V8H32V11' fill='none' stroke='black' stroke-width='2.2'/%3E%3Cpath d='M0 21H44' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;opacity:.3;animation:greca 18s linear infinite}
+.greca.inv{animation-direction:reverse;transform:scaleY(-1)}
+@keyframes greca{to{background-position:440px 0}}
+.marquesina{overflow:hidden;padding:26px 0;background:#0b0b0b;color:#f2f2f0}
+.marquesina .pista-m{display:flex;width:max-content;will-change:transform}
+.marquesina span{font-family:Anton;font-size:clamp(40px,7vw,86px);text-transform:uppercase;padding-right:0;white-space:nowrap;line-height:1}
+.marquesina .sep{display:inline-block;width:.16em;height:.16em;margin:0 .45em;background:#f2f2f0;transform:rotate(45deg) translateY(-.32em);-webkit-text-stroke:0}
+.marquesina span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px #f2f2f0}
+
+/* ---------- catálogo ---------- */
+.seccion{padding:80px clamp(14px,4vw,60px) 40px;max-width:1400px;margin:0 auto}
+.titulo-sec{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.titulo-sec h2{font-family:Anton;font-weight:400;font-size:clamp(42px,7vw,88px);line-height:.9;text-transform:uppercase}
+.titulo-sec h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.2px var(--tinta)}
+.titulo-sec p{color:var(--gris);max-width:320px;font-size:14px;line-height:1.5}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none;position:sticky;top:66px;z-index:20}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.6);backdrop-filter:blur(10px);font-size:13px;font-weight:500;letter-spacing:.04em;transition:background .3s,color .3s,border-color .3s,transform .3s var(--rebote)}
+.chip:hover{border-color:var(--tinta)}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.chip sup{font-size:10px;opacity:.6;margin-left:3px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(10px,1.6vw,20px)}
+.tarjeta{--rx:0deg;--ry:0deg;--mx:50%;--my:30%;position:relative;border-radius:22px;cursor:pointer;perspective:800px;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s var(--suave),transform .6s var(--suave);transition-delay:calc(var(--d,0)*55ms)}
+.tarjeta.in{opacity:1;transform:none}
+.tarjeta .cuerpo{position:relative;border-radius:inherit;overflow:hidden;background:linear-gradient(170deg,rgba(255,255,255,.78),rgba(225,225,222,.6));border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 40px -20px rgba(0,0,0,.35);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s var(--suave),box-shadow .4s}
+.tarjeta:hover .cuerpo{box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.tarjeta .cuerpo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
+.tarjeta:hover .cuerpo::after{opacity:1}
+.tarjeta .escena{position:relative;aspect-ratio:1/1.12;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#fff 0%,rgba(255,255,255,0) 65%)}
+.tarjeta .escena::after{content:"";position:absolute;left:50%;bottom:5%;width:46%;height:5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%);filter:blur(5px)}
+.tarjeta .escena .brillo{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.tarjeta:hover .escena .brillo{transition:transform 1s var(--ease);transform:translateX(120%)}
+.tarjeta .rw{position:absolute;inset:9% 0 9%;display:grid;place-items:center;transform:translateZ(40px);transition:transform .7s var(--suave);z-index:1}
+.tarjeta .rw img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:96%;object-fit:contain;filter:drop-shadow(-10px 18px 14px rgba(0,0,0,.28))}
+@media (hover:hover) and (pointer:fine){.tarjeta:hover .rw{transform:translateZ(60px) scale(1.04) rotate(-2deg)}}
+.tarjeta .sello.agot{background:#2a1f1a;color:#e9b9a6;border-color:#a55}
+.det-info .pill.agot{background:#2a1f1a;color:#f2f0ec;border:1px solid #a55}
+.tarjeta .sello{position:absolute;top:14px;left:14px;z-index:3;font-family:'Permanent Marker';font-size:13px;padding:3px 10px;background:var(--tinta);color:#fff;transform:rotate(-6deg);border-radius:3px}
+.tarjeta .info{display:flex;justify-content:space-between;align-items:end;gap:10px;padding:14px 18px 18px;border-top:1px solid var(--linea);background:rgba(255,255,255,.5)}
+.tarjeta .mk{display:block;font-family:'Space Grotesk';font-weight:500;font-size:11px;letter-spacing:.28em;color:var(--gris);text-transform:uppercase}
+.tarjeta .n{font-family:'Space Grotesk';font-weight:500;font-size:clamp(19px,1.9vw,24px);letter-spacing:-.02em;line-height:1.05;width:fit-content}
+.tarjeta .n .mk{margin-bottom:6px;line-height:1}
+.tarjeta .d{font-size:12px;color:var(--gris);margin-top:5px}
+.tarjeta .pr{font-family:Anton;font-size:18px;width:fit-content;white-space:nowrap}
+.tarjeta .mas{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;transform:scale(.7) rotate(-45deg);opacity:0;transition:transform .3s var(--suave),opacity .2s}
+.tarjeta:hover .mas,.tarjeta .mas:focus-visible{transform:none;opacity:1}
+.tarjeta .mas svg{width:18px;height:18px}
+
+.manifiesto{padding:110px clamp(16px,6vw,90px);max-width:1200px;margin:0 auto;text-align:center}
+.manifiesto p{font-family:Anton;font-size:clamp(30px,5.4vw,72px);line-height:1.05;text-transform:uppercase}
+.manifiesto p .pal{opacity:.12;transition:opacity .5s}
+.manifiesto p .pal.on{opacity:1}
+.manifiesto .firma{font-family:'Permanent Marker';font-size:22px;margin-top:24px;display:inline-block;transform:rotate(-4deg)}
+footer{padding:50px clamp(16px,4vw,60px) calc(40px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:#0b0b0b;color:#f2f2f0}
+footer .marca img{width:64px;height:64px}
+footer .marca b small{color:#999}
+footer small{color:#999;font-size:12px}
+footer .btn{border-color:#f2f2f0}
+footer .btn::before{background:#f2f2f0}
+footer .btn:hover{color:#0b0b0b}
+
+/* ---------- detalle (vitrina) ---------- */
+.vitrina{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(280px,.75fr) 1fr .9fr;align-items:center;gap:2vw;padding:84px clamp(16px,4vw,60px) 40px}
+.vitrina::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(226,226,223,.95) 0%,rgba(226,226,223,.78) 25%,rgba(226,226,223,.1) 52%,transparent 68%),linear-gradient(0deg,rgba(20,20,20,.3),transparent 25%);transition:opacity .8s var(--ease)}
+.vitrina>.fondo-esfera{opacity:.9}
+.volver{position:absolute;top:84px;left:clamp(16px,4vw,60px);z-index:5;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 12px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.6);backdrop-filter:blur(10px);font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s}
+.volver:hover{background:var(--tinta);color:#fff}
+.volver svg{width:18px;height:18px;transition:transform .3s var(--suave)}
+.volver:hover svg{transform:translateX(-4px)}
+.det-info{position:relative;z-index:3;max-width:390px}
+.det-info .mk-h{display:block;font-size:.3em;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-bottom:.5em}
+.det-info h1{font-family:'Space Grotesk';font-weight:300;font-size:clamp(46px,5.2vw,84px);line-height:.92;letter-spacing:-.04em;margin:12px 0 18px;width:fit-content}
+.det-info .pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:999px;background:var(--tinta);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;transition:transform .3s var(--rebote),box-shadow .3s}
+.det-info .pill:hover{transform:scale(1.06);box-shadow:0 0 0 6px rgba(0,0,0,.1)}
+.det-info .pill svg{width:14px;height:14px}
+.det-info .desc{color:#3b3b3a;font-size:14px;line-height:1.65;margin:20px 0 18px}
+.det-info .ref{font-size:13px;color:#2b2b2a;line-height:1.7}
+.det-info .ref .pr{font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:8px;width:fit-content}
+.det-info .ref .pr::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--tinta)}
+.det-info .anim{opacity:0;transform:translateY(18px);animation:aparece2 .7s var(--suave) forwards;animation-delay:calc(.35s + var(--i)*.08s)}
+.det-reloj{position:relative;z-index:2;display:grid;place-items:center;transform:translate(calc(var(--px,0px)*-1.4),calc(var(--py,0px)*-1.4));transition:opacity .6s var(--ease),transform .25s linear}
+.det-reloj .rw{width:fit-content}
+.det-reloj .foto{height:min(78svh,740px);width:auto}
+.det-botones{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(20px,5svh,48px);z-index:5;display:grid;gap:12px}
+.redondo{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .35s var(--rebote),background .3s,color .3s}
+.redondo:hover{transform:scale(1.1);background:#fff;color:var(--tinta)}
+.redondo svg{width:22px;height:22px}
+.vitrina .det-info,.vitrina .det-reloj{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.vitrina.zoom::before{opacity:0}
+.vitrina.zoom>.fondo-esfera{right:calc(50% - 50svh);width:100svh;height:100svh;opacity:1}
+.vitrina.zoom .det-info,.vitrina.zoom .det-reloj{opacity:0;pointer-events:none}
+.relacionados>h3 small{font-family:'Space Grotesk';font-size:.4em;color:var(--laton);margin-left:8px;vertical-align:middle}
+.ver-todo{display:flex;justify-content:center;margin-top:40px}
+.relacionados>h3{font-family:Anton;font-weight:400;font-size:clamp(30px,4vw,48px);text-transform:uppercase;margin-bottom:18px}
+.relacionados{max-width:1400px;margin:0 auto;padding:56px clamp(14px,4vw,60px) 60px}
+.relacionados .grilla{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+
+/* ---------- carrito ---------- */
+.velo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.velo.on{opacity:1;pointer-events:auto}
+.cajon{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(440px,100vw);background:#efefec;border-left:1px solid var(--linea);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s var(--cajon)}
+.cajon{visibility:hidden;transition:transform .38s var(--cajon),visibility 0s .38s}
+.cajon.on{visibility:visible;transition:transform .48s var(--cajon),visibility 0s}
+.cajon.on{transform:none}
+.cajon .cab{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--linea)}
+.cajon .cab h3{font-family:Anton;font-weight:400;font-size:30px;text-transform:uppercase}
+.cajon .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--linea);display:grid;place-items:center;transition:transform .4s var(--suave),background .3s,color .3s}
+.cajon .x:hover{transform:rotate(90deg);background:var(--tinta);color:#fff}
+.cajon .lista{flex:1;overflow:auto;padding:10px 22px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea);animation:aparece2 .5s var(--suave) both;animation-delay:calc(var(--i)*60ms)}
+.item .mini{width:64px;height:64px;border-radius:14px;background:radial-gradient(circle,#fff,#dcdcd9);display:grid;place-items:center;overflow:hidden}
+.item .mini{position:relative}.item .mini img{position:absolute;inset:0;margin:auto;height:88%;width:auto}
+.item b{font-weight:500;font-size:16px;display:block}
+.item small{color:var(--gris);font-size:12px}
+.cant{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cant button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--linea);font-size:16px;line-height:1}
+.cant button:hover{background:var(--tinta);color:#fff}
+.cant span{min-width:20px;text-align:center;font-weight:700}
+.item .pr{font-family:Anton;font-size:17px}
+.cajon .pie{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);display:grid;gap:12px}
+.cajon .total{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cajon .total span{color:var(--gris);letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.cajon .total b{font-family:Anton;font-weight:400;font-size:28px;text-align:right}
+.cajon input{height:48px;border-radius:14px;border:1px solid var(--linea);background:#fff;color:var(--tinta);padding:0 16px;font:inherit}
+.cajon input:focus{outline:none;border-color:var(--tinta)}
+.cajon .btn{justify-content:center;width:100%}
+.cajon .nada{text-align:center;color:var(--gris);padding:60px 10px;display:grid;gap:14px;justify-items:center}
+.cajon .nada img{width:90px;opacity:.6;border-radius:50%}
+.nota{font-size:11px;color:var(--gris);text-align:center}
+.ticket-listo{padding:14px 0;animation:aparece2 .5s var(--suave) both}
+.ticket-listo img{width:100%;height:auto;border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.ticket-listo .paso{margin-top:14px;font-size:13px;line-height:1.55;color:#3b3b3a;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px}
+.fila-bt{display:flex;justify-content:space-between}
+.link{font-size:13px;color:var(--gris);padding:6px 2px;text-decoration:underline}
+#enviarWA:disabled{opacity:.6}
+.aviso{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,calc(100% + 40px));opacity:0;background:var(--tinta);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .22s var(--suave),opacity .18s;white-space:nowrap;pointer-events:none}
+.aviso.on{transform:translate(-50%,0);opacity:1;transition:transform .4s var(--rebote),opacity .2s}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #fff;pointer-events:none;z-index:120;mix-blend-mode:difference;transition:width .35s var(--suave),height .35s var(--suave),margin .35s var(--suave),background .35s;display:none}
+.cursor.grande{width:74px;height:74px;margin:-37px 0 0 -37px;background:#fff}
+@media (pointer:fine){.cursor{display:block}}
+
+/* ---------- View Transitions (elementos compartidos) ---------- */
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--ease)}
+::view-transition-group(reloj){animation-duration:.62s;animation-timing-function:cubic-bezier(.65,0,.2,1.04)}
+::view-transition-old(reloj),::view-transition-new(reloj){height:100%;object-fit:contain}
+::view-transition-group(nombre),::view-transition-group(precio){animation-duration:.58s}
+::view-transition-group(esfera){animation-duration:.75s;animation-timing-function:cubic-bezier(.7,0,.15,1)}
+::view-transition-old(esfera),::view-transition-new(esfera){height:100%}
+::view-transition-group(logo){animation-duration:1.1s;animation-timing-function:cubic-bezier(.7,0,.1,1)}
+/* orden de capas fijo durante la transición: la esfera SIEMPRE detrás del reloj
+   (si no, al abrir desde una tarjeta la esfera se dibuja encima porque es nueva) */
+::view-transition-group(root){z-index:0}
+::view-transition-group(esfera){z-index:1}
+::view-transition-group(reloj),::view-transition-group(nombre),::view-transition-group(precio){z-index:3}
+::view-transition-group(cabecera){z-index:50}
+html[data-vt=abrir]::view-transition-new(esfera):only-child{animation:esferaEntra .8s var(--suave) both}
+html[data-vt=cerrar]::view-transition-old(esfera):only-child{animation:esferaSale .4s var(--suave) both}
+html[data-vt=cerrar]::view-transition-new(esfera):only-child{animation:esferaEntra .7s var(--suave) both}
+@keyframes esferaEntra{from{opacity:0;transform:scale(.35) rotate(-40deg);filter:blur(24px)}}
+@keyframes esferaSale{to{opacity:0;transform:scale(1.4) rotate(15deg);filter:blur(20px)}}
+html[data-vt=abrir]::view-transition-old(root){animation:raizSale .55s var(--suave) both}
+html[data-vt=abrir]::view-transition-new(root){animation:raizEntra .55s var(--ease) both}
+html[data-vt=cerrar]::view-transition-old(root){animation:raizSale2 .5s var(--ease) both;z-index:2}
+html[data-vt=cerrar]::view-transition-new(root){animation:raizEntra2 .5s var(--suave) both}
+@keyframes raizSale{to{transform:scale(.94);filter:brightness(.6) blur(4px)}}
+@keyframes raizEntra{from{clip-path:circle(0 at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+@keyframes raizSale2{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes raizEntra2{from{transform:scale(1.06);filter:brightness(.6)}}
+html[data-vt=filtro]::view-transition-old(root),html[data-vt=filtro]::view-transition-new(root){animation:none}
+html[data-vt=filtro]::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.5,0,.1,1.1)}
+html[data-vt=filtro]::view-transition-new(*):only-child{animation:tarjEntra .55s var(--suave) .15s both}
+html[data-vt=filtro]::view-transition-old(*):only-child{animation:tarjSale .35s var(--ease) both}
+@keyframes tarjEntra{from{opacity:0;transform:scale(.6) translateY(30px);filter:blur(8px)}}
+@keyframes tarjSale{to{opacity:0;transform:scale(.7);filter:blur(8px)}}
+html[data-vt=intro]::view-transition-old(root){animation:introSale .9s var(--ease) both;z-index:2}
+html[data-vt=intro]::view-transition-new(root){animation:none}
+@keyframes introSale{to{clip-path:inset(0 0 100% 0)}}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:92px;gap:0}
+  .hero::before{background:linear-gradient(180deg,rgba(226,226,223,0) 0%,rgba(226,226,223,.2) 35%,rgba(226,226,223,.92) 60%)}
+  .escenario-hero{order:-1;margin:0 auto 30px}
+  .reloj-hero .foto{height:42svh}
+  .fondo-esfera{top:50px;right:50%;width:150vw;height:150vw;transform:translate(calc(50% + var(--px,0px)),var(--py,0px))}
+  .vitrina{grid-template-columns:1fr;align-items:start;padding-top:140px;gap:16px;min-height:auto;padding-bottom:60px}
+  .vitrina::before{background:linear-gradient(180deg,transparent 0%,rgba(226,226,223,.15) 35%,rgba(226,226,223,.9) 58%,rgba(226,226,223,.97) 100%)}
+  .det-reloj{order:-1}
+  .det-reloj .foto{height:50svh}
+  .det-info{max-width:none}
+  .vitrina.zoom>.fondo-esfera{right:50%;width:100vw;height:100vw;top:25svh}
+  .det-botones{bottom:auto;top:140px;right:14px}
+  .redondo{width:48px;height:48px}
+    .grilla,.relacionados .grilla{grid-template-columns:repeat(2,1fr)}
+  .tarjeta .info{flex-direction:column;align-items:flex-start;padding:12px 14px 14px;gap:4px}
+  .tarjeta .n{font-size:17px}
+  .tarjeta .pr{font-size:16px}
+  .tarjeta .d{display:none}
+  .tarjeta .mas{transform:none;opacity:1;width:40px;height:40px;top:8px;right:8px}
+  .filtros{top:62px;flex-wrap:wrap;overflow:visible;gap:6px}
+  .chip{height:36px;padding:0 14px;font-size:12.5px}
+  .marca b{font-size:17px}
+  .scroll-ind{display:none!important}
+}
+/* ---- celulares: versión liviana (sin filtros pesados ni vidrio esmerilado) ---- */
+@media (max-width:860px),(pointer:coarse){
+  .grano{display:none}
+  .reloj-hero .pista{display:none}
+  .reloj-hero .flota{animation:none}
+  /* esfera de fondo en celular: tamaño moderado, centrada detrás de la caja del reloj */
+  .fondo-esfera{width:106vw;height:106vw}
+  .hero>.fondo-esfera{top:calc(92px + 17svh - 53vw)}
+  .vitrina>.fondo-esfera{top:calc(140px + 20.5svh - 53vw);opacity:.8}
+  .vitrina.zoom>.fondo-esfera{opacity:1}
+  .sombra-suelo{animation:none}
+  .reloj-hero{transform:none!important}
+  .fondo-esfera img{filter:none!important}
+  .foto,.tarjeta .rw img{filter:none!important}
+  .tarjeta .cuerpo,.chip,.volver,.redondo,.btn-carrito,header.solido,.velo{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.solido{background:rgba(232,232,229,.96)}
+  .chip{background:rgba(255,255,255,.9)}
+  .redondo{background:rgba(20,20,20,.55)}
+  .tarjeta .cuerpo{transform:none;transform-style:flat;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+  .tarjeta .rw,.tarjeta:hover .rw{transform:none}
+  .tarjeta .cuerpo::after,.tarjeta .escena .brillo{display:none}
+  .reloj-hero,.escenario-hero{transform-style:flat;perspective:none}
+  .det-reloj{transform:none}
+  .fondo-esfera{transition:right 1s var(--ease),width 1s var(--ease),height 1s var(--ease),opacity .8s}
+  @keyframes raizSale{to{transform:scale(.96);opacity:.6}}
+  @keyframes esferaEntra{from{opacity:0;transform:scale(.5)}}
+  @keyframes esferaSale{to{opacity:0;transform:scale(1.25)}}
+  @keyframes esferaHero{from{opacity:0;scale:1.2}to{opacity:.55;scale:1}}
+  @keyframes tarjEntra{from{opacity:0;transform:scale(.7) translateY(30px)}}
+  @keyframes tarjSale{to{opacity:0;transform:scale(.7)}}
+  @keyframes letra{to{transform:none;filter:none}}
+  .hero h1 .linea span{filter:none}
+}
+/* en pantallas táctiles el :hover se queda pegado: se desactiva */
+@media (hover:none){
+  .btn:hover{color:inherit}.btn:hover::before{transform:translateY(101%)}
+  .btn.lleno:hover{color:#fff}
+  footer .btn:hover{color:#f2f2f0}
+}
+/* ================= TEMA TIENDA (fondo = foto del local) ================= */
+.fondo-tienda{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-3;background:#120d09 url(img/tienda-1920.webp) center/cover no-repeat}
+.fondo-tienda::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 45%,rgba(10,7,5,.15),rgba(10,7,5,.7) 90%)}
+html{background:#120d09}
+body{color:#f2f0ec}
+.grano{opacity:.06}
+header.solido{background:rgba(16,12,9,.78);border-color:rgba(255,255,255,.1)}
+.marca b small{color:#bdb6ae}
+.marca img{box-shadow:0 4px 18px rgba(0,0,0,.6)}
+.btn-carrito{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.btn-carrito:hover{background:#f2f0ec;color:#0b0b0b}
+.btn-carrito .cuenta{background:#f2f0ec;color:#0b0b0b}
+.hero::before{background:linear-gradient(90deg,rgba(10,7,5,.88) 0%,rgba(10,7,5,.6) 32%,rgba(10,7,5,0) 64%),linear-gradient(0deg,rgba(10,7,5,.7),transparent 26%)}
+.hero h1{color:#f2f0ec}
+.hero h1 .hueca{-webkit-text-stroke-color:#f2f0ec}
+.hero p.sub{color:#d9d3cc}
+.btn{border-color:#f2f0ec}
+.btn::before{background:#f2f0ec}
+.btn:hover{color:#0b0b0b}
+.btn.lleno{background:#f2f0ec;color:#0b0b0b}
+.btn.lleno::before{background:#0b0b0b}
+.btn.lleno:hover{color:#f2f0ec}
+.scroll-ind{color:#d9d3cc}
+.scroll-ind i{background:linear-gradient(#d9d3cc,transparent)}
+.greca{filter:invert(1);opacity:.35}
+.titulo-sec h2{color:#f2f0ec}
+.titulo-sec h2 em{-webkit-text-stroke-color:#f2f0ec}
+.titulo-sec p{color:#cfc8c0}
+.chip{background:rgba(18,14,11,.62);border-color:rgba(255,255,255,.18);color:#f2f0ec}
+.chip:hover{border-color:#f2f0ec}
+.chip.on{background:#f2f0ec;color:#0b0b0b;border-color:#f2f0ec}
+.tarjeta{color:var(--tinta)}
+.tarjeta .cuerpo{box-shadow:0 24px 50px -22px rgba(0,0,0,.8)}
+.manifiesto p .pal{opacity:.2}
+.manifiesto p .pal.on{opacity:1}
+.vitrina::before{background:linear-gradient(90deg,rgba(10,7,5,.9) 0%,rgba(10,7,5,.7) 26%,rgba(10,7,5,.08) 54%,transparent 68%),linear-gradient(0deg,rgba(10,7,5,.6),transparent 26%)}
+.volver{background:rgba(18,14,11,.6);border-color:rgba(255,255,255,.2);color:#f2f0ec}
+.volver:hover{background:#f2f0ec;color:#0b0b0b}
+.det-info h1{color:#f2f0ec}
+.det-info .mk-h{color:#bdb6ae}
+.det-info .pill{background:#f2f0ec;color:#0b0b0b}
+.det-info .pill:hover{box-shadow:0 0 0 6px rgba(255,255,255,.14)}
+.det-info .desc{color:#d9d3cc}
+.det-info .ref{color:#e8e3dd}
+.det-info .ref .pr::after{background:#f2f0ec}
+.relacionados h3{color:#f2f0ec}
+.aviso{background:#f2f0ec;color:#0b0b0b}
+:focus-visible{outline-color:#f2f0ec}
+.tarjeta:focus-visible,.cajon :focus-visible{outline-color:#0b0b0b}
+.cajon{color:var(--tinta)}
+@media (max-width:860px){
+  .fondo-tienda{background-image:url(img/tienda-movil.webp)}
+  .hero::before{background:linear-gradient(180deg,rgba(10,7,5,.1) 0%,rgba(10,7,5,.35) 36%,rgba(10,7,5,.9) 62%)}
+  .vitrina::before{background:linear-gradient(180deg,rgba(10,7,5,0) 0%,rgba(10,7,5,.2) 36%,rgba(10,7,5,.88) 58%,rgba(10,7,5,.94) 100%)}
+}
+@media (hover:none){
+  .btn:hover{color:inherit}
+  .btn.lleno:hover{color:#0b0b0b}
+}
+/* ================= PROPUESTA DE ESTÉTICA ================= */
+:root{--laton:#c9a96e;--laton-claro:#e2c992}
+/* 2) acento latón */
+.chip.on{background:var(--laton);border-color:var(--laton);color:#120d09}
+.btn.lleno,.det-info .pill{background:var(--laton);color:#120d09;border-color:var(--laton)}
+.btn{border-color:rgba(242,240,236,.55)}
+.greca{filter:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 19H20V3H6V15H15V8H10V11' fill='none' stroke='%23c9a96e' stroke-width='1.6'/%3E%3Cpath d='M22 19H42V3H28V15H37V8H32V11' fill='none' stroke='%23c9a96e' stroke-width='1.6'/%3E%3Cpath d='M0 21H44' stroke='%23c9a96e' stroke-width='1'/%3E%3C/svg%3E")}
+.marquesina{background:rgba(10,7,5,.82);border-block:1px solid rgba(201,169,110,.35)}
+.marquesina .sep{background:var(--laton)}
+.btn-carrito .cuenta{background:var(--laton)}
+.det-info .mk-h{color:var(--laton)}
+.det-info .ref .pr{color:var(--laton-claro)}
+.det-info .ref .pr::after{background:var(--laton)}
+/* 1) tarjetas sin caja: el reloj sobre su base de acrílico, como en la vitrina */
+.tarjeta .cuerpo{background:none;border:0;box-shadow:none;overflow:visible}
+.tarjeta .info{background:none;border-top:0;padding:14px 4px 6px;color:#f2f0ec}
+.tarjeta .escena{background:radial-gradient(ellipse 55% 60% at 50% 38%,rgba(255,226,180,.20),rgba(255,226,180,0) 70%);border-radius:22px}
+.tarjeta .escena::after{content:"";position:absolute;left:50%;bottom:4%;width:52%;height:8%;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 60%,rgba(255,255,255,0));
+  border-top:1px solid rgba(255,255,255,.45);box-shadow:0 14px 18px -8px rgba(0,0,0,.7);filter:none}
+.tarjeta .escena::before{content:"";position:absolute;left:50%;bottom:9%;width:30%;height:4%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%)}
+.tarjeta .rw{inset:5% 0 11%}
+.tarjeta .rw img{filter:drop-shadow(0 18px 16px rgba(0,0,0,.55))!important}
+.tarjeta .n{color:#f2f0ec}
+.tarjeta .n .mk{color:var(--laton)}
+.tarjeta .d{color:#bdb6ae}
+.tarjeta .pr{font-family:'Space Grotesk';font-size:12px;font-weight:500;color:#d9d3cc}
+.pr-wa{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pr-wa svg{width:14px;height:14px;color:var(--laton)}
+.tarjeta .info{align-items:end}
+.tarjeta .escena .brillo{display:none}
+/* 3) etiquetas finas en vez de calcomanías */
+.tarjeta .sello{font-family:'Space Grotesk';font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;background:rgba(10,7,5,.55);color:var(--laton-claro);border:1px solid rgba(201,169,110,.55);transform:none;border-radius:999px}
+.tarjeta .mas{background:var(--laton);color:#120d09}
+/* 7) la tienda se ve en la portada: esfera más tenue */
+@keyframes esferaHero{from{opacity:0;scale:1.25}to{opacity:.32;scale:1}}
+.hero::before{background:linear-gradient(90deg,rgba(10,7,5,.85) 0%,rgba(10,7,5,.5) 34%,rgba(10,7,5,0) 66%),linear-gradient(0deg,rgba(10,7,5,.65),transparent 26%)}
+@media (max-width:860px){
+  .tarjeta .info{padding:10px 2px 4px;align-items:flex-start}
+  .tarjeta .pr{font-size:11px}
+  .hero::before{background:linear-gradient(180deg,rgba(10,7,5,.05) 0%,rgba(10,7,5,.3) 38%,rgba(10,7,5,.88) 62%)}
+}
+/* ===== modelos ===== */
+.modelos{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 18px}
+.modelos:empty{display:none}
+.modelo{height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(201,169,110,.35);background:rgba(18,14,11,.55);color:#e8e3dd;font-size:12.5px;letter-spacing:.02em;transition:background .2s,color .2s,transform .12s}
+.modelo:active{transform:scale(.97)}
+.modelo.on{background:rgba(201,169,110,.18);border-color:var(--laton);color:var(--laton-claro)}
+.modelo sup{font-size:9.5px;opacity:.65;margin-left:3px}
+.sec-modelo{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:34px 0 4px;padding-bottom:10px;border-bottom:1px solid rgba(201,169,110,.25);font-weight:400}
+.sec-modelo:first-child{margin-top:4px}
+.sec-modelo span{font-family:Anton;font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;color:#f2f0ec;letter-spacing:.02em;line-height:1}
+.sec-modelo em{font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--laton)}
+.sec-modelo small{margin-left:auto;font-size:12px;color:#bdb6ae}
+/* ===== productos con foto completa: marco negro ===== */
+.enmarcada{border:5px solid #0b0b0b;border-radius:16px;background:#0b0b0b;box-shadow:0 18px 40px -14px rgba(0,0,0,.75)}
+.tarjeta.es-foto .escena::before,.tarjeta.es-foto .escena::after{display:none}
+.tarjeta.es-foto .rw{inset:6% 10% 6%}
+.tarjeta.es-foto .rw img{filter:none!important;object-fit:cover;max-width:100%}
+.det-reloj .foto{max-width:100%;object-fit:contain}
+.det-reloj .foto.enmarcada{height:min(70svh,640px);object-fit:cover}
+.fondo-esfera img[src*="inv/"]{filter:blur(2px) brightness(.85)}
+@media (max-width:860px){ .det-reloj .foto.enmarcada{height:46svh} .filtros{position:static} }
+.tarjeta.es-acc .escena::before,.tarjeta.es-acc .escena::after{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="bloqueado">
+<div class="fondo-tienda" aria-hidden="true"></div>
+<canvas id="bg"></canvas>
+<div class="grano"></div>
+<div class="cursor" id="cursor"></div>
+
+<div id="intro" aria-hidden="true">
+  <div class="centro">
+    <div class="marco">
+      <svg class="anillo" viewBox="0 0 248 248"><circle cx="124" cy="124" r="120"/></svg>
+      <img src="logo.webp" alt="" style="view-transition-name:logo">
+    </div>
+    <h2 id="introTxt"></h2>
+    <div class="barra"><i></i></div>
+  </div>
+</div>
+
+<header id="cab" style="view-transition-name:cabecera">
+  <a class="marca" href="#" data-ir="inicio" data-hover>
+    <img src="logo.webp" alt="La Tribu Urbana" id="logoCab">
+    <b>LA TRIBU<br>URBANA<small>RELOJES</small></b>
+  </a>
+  <button class="btn-carrito" id="btnCarrito" aria-label="Ver pedido" data-hover>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span class="cuenta" id="cuenta">0</span>
+  </button>
+</header>
+
+<main>
+  <section class="vista activa" id="v-inicio">
+    <div class="hero">
+      <div class="fondo-esfera" id="heroEsf" data-vt="esfera"></div>
+      <div>
+        <h1><span class="linea" data-split>La tribu</span><span class="linea hueca" data-split>urbana</span></h1>
+        <p class="sub">Relojes de lujo con actitud, seleccionados para la manada. Elige el tuyo y pídelo directo por WhatsApp.</p>
+        <div class="acciones">
+          <a class="btn lleno" href="#catalogo" id="irCatalogo" data-magnet data-hover>Ver catálogo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn" href="#" id="waHero" data-magnet data-hover><span class="ico-wa"></span>Escríbenos</a>
+        </div>
+      </div>
+      <div class="escenario-hero">
+        <div class="reloj-hero" id="relojHero" data-hover>
+          <div class="flota"><div class="rw" id="heroRW" data-vt="reloj"></div></div>
+          <div class="sombra-suelo"></div>
+          <div class="pista">TOCA EL RELOJ</div>
+        </div>
+      </div>
+      <div class="scroll-ind"><i></i>BAJA</div>
+    </div>
+
+    <div class="greca"></div>
+    <div class="marquesina"><div class="pista-m" id="marq"></div></div>
+    <div class="greca inv"></div>
+
+    <section class="seccion" id="catalogo">
+      <div class="titulo-sec">
+        <h2 data-scramble>El <em>catálogo</em></h2>
+        <p>Toca un reloj para verlo de cerca y agregarlo a tu pedido.</p>
+      </div>
+      <nav class="filtros" id="filtros"></nav>
+      <nav class="modelos" id="modelos" aria-label="Modelos"></nav>
+      <div class="grilla" id="grilla"></div>
+    </section>
+
+
+    <footer>
+      <a class="marca" href="#" data-ir="inicio"><img src="logo.webp" alt=""><b>LA TRIBU<br>URBANA<small>RELOJES</small></b></a>
+      <a class="btn" href="#" id="waPie" data-hover>Pide por WhatsApp</a>
+      <small>© <span id="anio"></span> La Tribu Urbana · Precios sujetos a disponibilidad.</small>
+    </footer>
+  </section>
+
+  <section class="vista" id="v-reloj">
+    <div class="detalle" id="detalle"></div>
+  </section>
+</main>
+
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Tu pedido">
+  <div class="cab"><h3>Tu pedido</h3><button class="x" id="cerrarCajon" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lista" id="lista"></div>
+  <div class="pie" id="pie"></div>
+</aside>
+<div class="aviso" id="aviso"></div>
+
+<script src="inventario.js"></script>
+<script>
+/* =========================================================
+   DATOS — edita aquí productos, precios y WhatsApp
+   precio: null = "Consultar"
+   esfera: centro (x,y) de la esfera en la foto (fracción de ancho/alto) y radio r (fracción del alto)
+   ========================================================= */
+const TIENDA = { whatsapp:'584127130921', telVisible:'+58 412-7130921', moneda:'$' };
+const PRODUCTOS = [
+  {id:'day-date-40', marca:'Rolex', n:'Day-Date 40', sello:'TOP', img:'img2/daydate.webp', esfera:{x:.49,y:.41,r:.245},
+   precio:null, mm:40, motor:'Automático', agua:'100 m', mat:'Oro amarillo', detalle:'Esfera de ónix con índices baguette',
+   desc:'El reloj presidencial: caja y brazalete President en tono oro amarillo, bisel estriado y esfera negra de ónix con el día de la semana completo.'},
+  {id:'datejust-36', marca:'Rolex', n:'Datejust 36', img:'img2/datejust36.webp', esfera:{x:.46,y:.45,r:.22},
+   precio:null, mm:36, motor:'Automático', agua:'100 m', mat:'Acero y oro amarillo', detalle:'Esfera blanca con números romanos',
+   desc:'El clásico bicolor: acero y oro amarillo con brazalete Jubilee, bisel estriado y esfera blanca con números romanos.'},
+  {id:'santos-dumont', marca:'Cartier', n:'Santos-Dumont', sello:'NUEVO', img:'img2/santos.webp', esfera:{x:.43,y:.46,r:.21},
+   precio:null, mm:'31,4 × 43,5', motor:'Cuarzo', agua:'30 m', mat:'Acero', detalle:'Esfera plateada, correa de piel azul',
+   desc:'Caja cuadrada de acero con tornillos a la vista, números romanos, agujas azuladas y correa de piel azul marino.'},
+  {id:'nautilus', marca:'Patek Philippe', n:'Nautilus', sello:'TOP', img:'img2/nautilus.webp', esfera:{x:.52,y:.49,r:.26},
+   precio:null, mm:40, motor:'Automático', agua:'120 m', mat:'Acero', detalle:'Esfera azul degradada',
+   desc:'El deportivo elegante por excelencia: caja de acero con forma de ojo de buey y esfera azul con relieve horizontal.'},
+  {id:'datejust-41', marca:'Rolex', n:'Datejust 41', img:'img2/datejust41.webp', esfera:{x:.455,y:.41,r:.23},
+   precio:null, mm:41, motor:'Automático', agua:'100 m', mat:'Acero y oro blanco', detalle:'Esfera negra con índices',
+   desc:'Acero con bisel estriado de oro blanco, brazalete Jubilee y esfera negra brillante. Sobrio, fuerte y para todos los días.'}
+];
+PRODUCTOS.forEach(p=>p.cat='Relojes');
+if(typeof INVENTARIO!=='undefined') PRODUCTOS.push(...INVENTARIO);
+const PROD = {};
+function indexar(){ for(const k in PROD) delete PROD[k]; PRODUCTOS.forEach(p=>PROD[p.id]=p); }
+indexar();
+/* datos en vivo desde el panel (si el servidor no responde, queda el inventario incluido) */
+async function cargarDelPanel(){
+  try{
+    const c=new AbortController(); const t=setTimeout(()=>c.abort(),4000);
+    const r=await fetch('api/productos',{signal:c.signal,cache:'no-store'}); clearTimeout(t);
+    if(!r.ok) return;
+    const d=await r.json(); if(!Array.isArray(d)||!d.length) return;
+    PRODUCTOS.length=0; PRODUCTOS.push(...d); indexar();
+  }catch(e){ console.warn('panel sin respuesta, se usa el inventario incluido'); }
+}
+const agotado=p=>p.stock===0;
+const selloDe=p=> agotado(p)?'Agotado' : (p.stock>0&&p.stock<=2)?'Últimas unidades' : p.sello==='TOP'?'Más pedido' : p.sello==='NUEVO'?'Nuevo' : (p.sello||'');
+/* filtros: marcas principales + "Otras marcas" + pulseras y estuches */
+const PRINCIPALES=['Rolex','Omega','Cartier','TAG Heuer','Patek Philippe'];
+const grupoDe=p=> p.cat!=='Relojes' ? p.cat : (PRINCIPALES.includes(p.marca)? p.marca : 'Otras marcas');
+const MARCAS = ['Todos', ...PRINCIPALES, 'Otras marcas', 'Pulseras', 'Estuches'];
+const ETIQUETA_FILTRO={'Estuches':'Estuches y bolsitos'};
+const HERO_ID = 'day-date-40';
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOVIL = matchMedia('(max-width:860px),(pointer:coarse)').matches;
+const dinero = v => v==null ? 'Consultar' : TIENDA.moneda + Number(v).toLocaleString('es-VE');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const foto = (p,cls='foto') => `<img class="${cls}${p.tipo==='foto'?' enmarcada':''}" src="${p.img}" alt="${esc(p.marca+' '+p.n)}" draggable="false" loading="lazy" decoding="async">`;
+/* esfera gigante: escala la foto para que la esfera ocupe ~84% del cuadro */
+function esferaHTML(p){
+  const {x,y,r}=p.esfera, h=42/r, w=h*(p.w||0.53);
+  return `<img src="${p.img}" alt="" style="height:${h}%;left:${50-x*w}%;top:${50-y*h}%">`;
+}
+const iconoMas='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>';
+const iconoWA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3z"/></svg>';
+
+/* =========================================================
+   Fondo: estudio fotográfico (shader WebGL)
+   ========================================================= */
+const BG = (()=>{
+  const cv=$('#bg'), gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});
+  const st={mouse:[.5,.5], m:[.5,.5], l:[.66,.55], luzObj:[.66,.55], scroll:0, pulso:0, on:0, onObj:0, ok:!!gl};
+  if(!gl){ st.draw=null; return st; }
+  const fs=`precision highp float;
+uniform vec2 R;uniform float T;uniform vec2 M;uniform vec2 L;uniform float S;uniform float P;uniform float O;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);
+  vec2 lp=vec2(L.x*asp,L.y)+(M-.5)*vec2(.12,.08);
+  vec2 d=(p-lp)*vec2(.8,1.05);float r2=dot(d,d);
+  float key=exp(-r2*1.7);                       // foco de vitrina sobre el reloj
+  float polvo=ns(p*3.+vec2(T*.05,-T*.03));      // aire del local, muy sutil
+  vec2 v=(uv-.5)*vec2(1.,1.15);float vig=smoothstep(.25,.95,length(v));
+  float sombra=.62-key*.5+vig*.3+(polvo-.5)*.05*key;
+  sombra-=P*.25*exp(-r2*1.2);                   // destello al cambiar de página
+  sombra=mix(1.,sombra,O);                      // las luces se encienden al entrar
+  sombra+=(h2(gl_FragCoord.xy+fract(T*7.)*100.)-.5)*.03;
+  gl_FragColor=vec4(0.,0.,0.,clamp(sombra,0.,.96));
+}`;
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s};
+  const pr=gl.createProgram(), v=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'), f=sh(gl.FRAGMENT_SHADER,fs);
+  if(!v||!f){st.ok=false;return st;}
+  gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};['R','T','M','L','S','P','O'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const tam=()=>{const e=MOVIL? .3 : Math.min(devicePixelRatio||1,1.5)*.6;cv.width=Math.round(innerWidth*e);cv.height=Math.round(innerHeight*e);gl.viewport(0,0,cv.width,cv.height);};
+  tam(); let anchoPrev=innerWidth; addEventListener('resize',()=>{ if(MOVIL && innerWidth===anchoPrev) return; anchoPrev=innerWidth; tam(); });
+  const t0=performance.now(); let tp=t0;
+  st.draw=()=>{
+    const now=performance.now(), dt=Math.min(.1,(now-tp)/1000); tp=now;
+    const k=1-Math.exp(-dt*3);
+    st.m[0]+=(st.mouse[0]-st.m[0])*k; st.m[1]+=(st.mouse[1]-st.m[1])*k;
+    st.l[0]+=(st.luzObj[0]-st.l[0])*k*.8; st.l[1]+=(st.luzObj[1]-st.l[1])*k*.8;
+    st.pulso*=Math.exp(-dt*3.5); st.on+=(st.onObj-st.on)*(1-Math.exp(-dt*2.2));
+    gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,(now-t0)/1000);
+    gl.uniform2f(U.M,st.m[0],st.m[1]);gl.uniform2f(U.L,st.l[0],st.l[1]);
+    gl.uniform1f(U.S,st.scroll);gl.uniform1f(U.P,reduce?0:st.pulso);gl.uniform1f(U.O,st.on);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+  return st;
+})();
+addEventListener('pointermove',e=>{BG.mouse=[e.clientX/innerWidth,1-e.clientY/innerHeight];});
+const luzPara=v=> innerWidth<860 ? [.5,.72] : (v==='reloj'? [.5,.55] : [.66,.55]);
+
+/* =========================================================
+   Bucle
+   ========================================================= */
+const cursor=$('#cursor'); let cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;});
+let ultimoScroll=scrollY, velM=0, posM=0;
+let cuadro=0;
+function bucle(){
+  cuadro++;
+  if(!document.hidden && !(MOVIL && cuadro%2)){
+    BG.scroll= MOVIL? 0 : scrollY/innerHeight; BG.draw&&BG.draw();
+    cx+=(tx-cx)*.2; cy+=(ty-cy)*.2; cursor.style.transform=`translate(${cx}px,${cy}px)`;
+    const dv=scrollY-ultimoScroll; ultimoScroll=scrollY; velM+=(dv-velM)*.1;
+    const pm=$('#marq'); if(pm && pm.offsetParent){ posM-=1+Math.abs(velM)*.35; const w=pm.scrollWidth/2; if(-posM>w) posM+=w; pm.style.transform= MOVIL? `translate3d(${posM}px,0,0)` : `translateX(${posM}px) skewX(${Math.max(-12,Math.min(12,-velM*.25))}deg)`; }
+    $('#cab').classList.toggle('solido', scrollY>30 || vista!=='inicio');
+  }
+  requestAnimationFrame(bucle);
+}
+
+/* =========================================================
+   Render
+   ========================================================= */
+let irCatalogo=false, filtro='Todos', vista='inicio', actual=null, scrollGuardado=0, origenHero=false;
+
+function tarjetaHTML(p,i){
+  return `<article class="tarjeta${p.tipo==='foto'?' es-foto':''}${p.cat&&p.cat!=='Relojes'?' es-acc':''}" data-id="${p.id}" style="--d:${i%4}" data-hover>
+    <div class="cuerpo">
+      <div class="escena"><div class="brillo"></div>${selloDe(p)?`<span class="sello${agotado(p)?' agot':''}">${esc(selloDe(p))}</span>`:''}
+        <div class="rw" data-vt="reloj">${foto(p,'')}</div></div>
+      ${agotado(p)?'':`<button class="mas" data-add="${p.id}" aria-label="Agregar ${esc(p.n)}">${iconoMas}</button>`}
+      <div class="info"><div><h3 class="n" data-vt="nombre"><span class="mk">${esc(p.marca)}</span>${esc(p.n)}</h3><div class="d">${esc(p.detalle)}</div></div><div class="pr" data-vt="precio">${p.precio==null?`<span class="pr-wa">${iconoWA}Precio por WhatsApp</span>`:dinero(p.precio)}</div></div>
+    </div></article>`;
+}
+/* ---- modelos: cada producto pertenece a un modelo (Submariner, Datejust, Santos…) ---- */
+const MODELOS_CONOCIDOS=['Submariner','Datejust','Day-Date','Daytona','GMT-Master','Yacht-Master','Open Heart','Santos','Nautilus','Cubitus','Seamaster','Speedmaster','Aqua Terra','Aquaracer','Formula 1','PRX','Royal Oak','Big Bang','RM','Cruise'];
+function modeloDe(p){
+  if(p.modelo) return p.modelo;
+  if(p.cat==='Pulseras') return 'Pulseras de oro laminado';
+  if(p.cat==='Estuches') return 'Estuches y bolsitos';
+  const n=(p.n||'').toLowerCase(); const m=MODELOS_CONOCIDOS.find(m=>n.includes(m.toLowerCase()));
+  return m || (n.includes('cronógrafo')?'Cronógrafos':'Otros modelos');
+}
+let filtroModelo='';
+function enFiltro(p){ return (filtro==='Todos'||grupoDe(p)===filtro) && (!filtroModelo||modeloDe(p)===filtroModelo); }
+function pintarFiltros(){
+  $('#filtros').innerHTML = MARCAS.map(c=>{const n=c==='Todos'?PRODUCTOS.length:PRODUCTOS.filter(p=>grupoDe(p)===c).length; if(!n) return '';
+    return `<button class="chip ${c===filtro?'on':''}" data-cat="${esc(c)}" data-hover>${esc(ETIQUETA_FILTRO[c]||c)}<sup>${n}</sup></button>`}).join('');
+  // segunda fila: modelos de la marca elegida
+  const base=PRODUCTOS.filter(p=>filtro==='Todos'||grupoDe(p)===filtro), cuenta={};
+  base.forEach(p=>{const m=modeloDe(p); cuenta[m]=(cuenta[m]||0)+1;});
+  const mods=Object.entries(cuenta).sort((a,b)=>b[1]-a[1]);
+  $('#modelos').innerHTML = (filtro==='Todos'||mods.length<2) ? '' :
+    `<button class="modelo ${!filtroModelo?'on':''}" data-modelo="">Todos los modelos</button>`+
+    mods.map(([m,n])=>`<button class="modelo ${m===filtroModelo?'on':''}" data-modelo="${esc(m)}">${esc(m)}<sup>${n}</sup></button>`).join('');
+}
+/* la grilla se arma en secciones por modelo (en "Todos", agrupadas por marca y modelo) */
+function seccionesDe(lista){
+  const grupos=new Map();
+  lista.forEach(p=>{ const k= filtro==='Todos' && p.cat==='Relojes' ? `${p.marca}|${modeloDe(p)}` : `|${modeloDe(p)}`; if(!grupos.has(k)) grupos.set(k,[]); grupos.get(k).push(p); });
+  const orden=[...grupos.entries()];
+  // relojes primero (por cantidad), luego pulseras y estuches
+  const peso=([k,ps])=> ps[0].cat==='Relojes'? 0 : ps[0].cat==='Pulseras'? 1 : 2;
+  orden.sort((a,b)=> peso(a)-peso(b) || b[1].length-a[1].length);
+  return orden;
+}
+function pintarGrilla(inmediato){
+  const lista=PRODUCTOS.filter(enFiltro);
+  const secs=seccionesDe(lista);
+  const conTitulos = secs.length>1 || filtroModelo;
+  $('#grilla').innerHTML = secs.map(([k,ps])=>{
+    const [marca,modelo]=k.split('|');
+    return (conTitulos?`<h3 class="sec-modelo" id="m-${encodeURIComponent(k)}"><span>${esc(modelo)}</span>${marca&&marca!==modelo?`<em>${esc(marca)}</em>`:''}<small>${ps.length}</small></h3>`:'')+ps.map(tarjetaHTML).join('');
+  }).join('');
+  $$('#grilla .tarjeta').forEach(t=>{ if(inmediato) t.classList.add('in'); else io.observe(t); });
+  activarTilt('#grilla .tarjeta');
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+function activarTilt(sel){
+  if(!matchMedia('(pointer:fine)').matches) return;
+  $$(sel).forEach(t=>{ if(t._tilt) return; t._tilt=1;
+    t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      t.style.setProperty('--ry',((x-.5)*14)+'deg');t.style.setProperty('--rx',((.5-y)*12)+'deg');t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%');});
+    t.addEventListener('pointerleave',()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg');});
+  });
+}
+
+function nombrar(raiz,on){ raiz && raiz.querySelectorAll('[data-vt]').forEach(e=>e.style.viewTransitionName = on? e.dataset.vt : ''); }
+function limpiarNombres(){ $$('[data-vt]').forEach(e=>e.style.viewTransitionName=''); }
+/* espera (máx. 700 ms) a que las fotos estén decodificadas: así el reloj y el fondo aparecen juntos */
+const listas=sel=>Promise.race([Promise.all($$(sel).map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,700))]);
+let vtActiva=null;
+function transicion(update, tipo, fin){
+  BG.pulso=1;
+  if(!document.startViewTransition || reduce){ update(); fin&&fin(); return; }
+  if(vtActiva) vtActiva.skipTransition();
+  document.documentElement.dataset.vt=tipo;
+  let t; try{ t=document.startViewTransition(update); }catch(e){ update(); fin&&fin(); return; }
+  vtActiva=t; t.ready.catch(()=>{}); t.updateCallbackDone.catch(()=>{});
+  t.finished.catch(()=>{}).then(()=>{ if(vtActiva===t){ vtActiva=null; delete document.documentElement.dataset.vt; } fin&&fin(); });
+}
+function mostrar(v){
+  vista=v;
+  $('#v-inicio').classList.toggle('activa', v==='inicio');
+  $('#v-reloj').classList.toggle('activa', v==='reloj');
+  BG.luzObj=luzPara(v);
+}
+
+function detalleHTML(p){
+  const g=grupoDe(p), mismos=PRODUCTOS.filter(x=>grupoDe(x)===g), k=mismos.indexOf(p);
+  const rot=[...mismos.slice(k+1),...mismos.slice(0,k)], mod=modeloDe(p);
+  const rel=[...rot.filter(x=>modeloDe(x)===mod),...rot.filter(x=>modeloDe(x)!==mod)];   // todos los de su grupo, empezando por el siguiente
+  const tituloRel = g==='Pulseras'?'Más pulseras': g==='Estuches'?'Más estuches y bolsitos': g==='Otras marcas'?'Más de otras marcas':`Más ${g}`;
+  return `<div class="vitrina" id="vitrina">
+    <div class="fondo-esfera" data-vt="esfera">${esferaHTML(p)}</div>
+    <button class="volver" data-volver data-hover><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Catálogo</button>
+    <div class="det-info">
+      <h1 data-vt="nombre"><span class="mk-h">${esc(p.marca)}</span>${esc(p.n)}</h1>
+      ${agotado(p)?`<button class="pill anim agot" style="--i:1" data-preguntar="${p.id}" data-hover>Agotado · Avísame por WhatsApp</button>`:`<button class="pill anim" style="--i:1" data-add="${p.id}" data-hover>${iconoMas} Agregar al pedido</button>`}
+      <p class="desc anim" style="--i:2">${esc(p.desc)}</p>
+      <div class="ref anim" style="--i:3">${esc(p.n)}${p.mm?`, ${p.mm} mm`:''}${p.mat?`, ${esc(p.mat)}`:''}<br>${esc(p.detalle)}<br><span class="pr" data-vt="precio">${p.precio==null?'Precio por WhatsApp':dinero(p.precio)}</span></div>
+    </div>
+    <div class="det-reloj"><div class="rw" data-vt="reloj" id="detRW">${foto(p)}</div></div>
+    <div class="det-botones">
+      <button class="redondo" data-zoom aria-label="Ver la esfera" data-hover><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button class="redondo" data-preguntar="${p.id}" aria-label="Preguntar por WhatsApp" data-hover>${iconoWA}</button>
+    </div>
+  </div>
+  <div class="relacionados">${rel.length?`<h3>${tituloRel} <small>${rel.length}</small></h3><div class="grilla">${rel.map(tarjetaHTML).join('')}</div>`:''}
+    <div class="ver-todo"><button class="btn" data-ver-todo data-hover>Ver todo el catálogo (${PRODUCTOS.length})</button></div></div>`;
+}
+
+function abrir(id, origen, desdeHistorial){
+  const p=PROD[id]; if(!p) return;
+  if(!desdeHistorial) history.pushState({id},'','#/reloj/'+id);
+  const r=origen?origen.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+  document.documentElement.style.setProperty('--cx',(r.left+r.width/2)+'px');
+  document.documentElement.style.setProperty('--cy',(r.top+r.height/2)+'px');
+  if(vista==='inicio') scrollGuardado=scrollY;
+  origenHero=!!(origen && origen.id==='relojHero');
+  limpiarNombres();
+  if(origen) nombrar(origenHero? $('.hero') : (origen.closest('.tarjeta')||origen), true);
+  transicion(async ()=>{
+    limpiarNombres();
+    actual=p;
+    $('#detalle').innerHTML=detalleHTML(p);
+    nombrar($('#vitrina'),true);
+    mostrar('reloj'); scrollTo(0,0);
+    $$('#detalle .tarjeta').forEach(t=>t.classList.add('in'));
+    activarTilt('#detalle .tarjeta');
+    document.title=p.marca+' '+p.n+' · La Tribu Urbana';
+    await listas('#vitrina img');
+  },'abrir');
+}
+function cerrar(desdeHistorial){
+  if(vista==='inicio') return;
+  if(!desdeHistorial) history.pushState({},'',location.pathname+location.search);
+  const id=actual&&actual.id;
+  transicion(async ()=>{
+    limpiarNombres(); mostrar('inicio');
+    if(irCatalogo){ irCatalogo=false; if(filtro!=='Todos'){ filtro='Todos'; pintarFiltros(); pintarGrilla(true); } scrollTo(0,$('#catalogo').getBoundingClientRect().top+scrollY-70); } else scrollTo(0,scrollGuardado);
+    await listas('#grilla img,#heroRW img');
+    const destino=origenHero? $('.hero') : $(`#grilla .tarjeta[data-id="${id}"]`);
+    if(destino){const r=destino.getBoundingClientRect(); if(r.bottom>-200&&r.top<innerHeight+200) nombrar(destino,true);}
+    document.title='La Tribu Urbana · Relojes';
+  },'cerrar',()=>limpiarNombres());
+}
+function cambiarFiltro(c){
+  if(c===filtro) return;
+  const nt=()=>{ const ts=$$('#grilla .tarjeta'); if(ts.length>24||MOVIL) return; ts.forEach(t=>t.style.viewTransitionName='t-'+t.dataset.id); };
+  nt();
+  transicion(()=>{ filtro=c; filtroModelo=''; pintarFiltros(); pintarGrilla(true); nt();
+    const top=$('#catalogo').getBoundingClientRect().top+scrollY-10; if(scrollY>top+200) scrollTo(0,top);
+  },'filtro',()=>$$('#grilla .tarjeta').forEach(t=>t.style.viewTransitionName=''));
+}
+
+/* =========================================================
+   Carrito
+   ========================================================= */
+let carrito=JSON.parse(localStorage.getItem('ltu_carrito2')||'[]').filter(i=>PROD[i.id]);
+const guardar=()=>localStorage.setItem('ltu_carrito2',JSON.stringify(carrito));
+function agregar(id,desdeEl){
+  const p=PROD[id]; if(!p||agotado(p)) return; const it=carrito.find(i=>i.id===id);
+  if(p.stock>0 && it && it.c>=p.stock){ aviso(`Solo hay ${p.stock} disponible${p.stock>1?'s':''}`); return; }
+  if(it) it.c++; else carrito.push({id,c:1});
+  guardar(); volar(desdeEl,p); aviso(`${p.n} agregado al pedido`); setTimeout(pintarCarrito,650);
+}
+function volar(el,p){
+  const btn=$('#btnCarrito'), rebote=()=>{btn.classList.remove('salta');void btn.offsetWidth;btn.classList.add('salta');};
+  if(!el||reduce){rebote();return;}
+  const r=el.getBoundingClientRect(), b=btn.getBoundingClientRect();
+  const c=document.createElement('img'); c.src=p.img;
+  Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',height:r.height+'px',zIndex:95,pointerEvents:'none',filter:'drop-shadow(0 20px 20px rgba(0,0,0,.3))'});
+  document.body.appendChild(c);
+  const dx=b.left+b.width/2-(r.left+r.width/2), dy=b.top+b.height/2-(r.top+r.height/2), sc=Math.max(.05,40/r.height);
+  c.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},
+    {transform:`translate(${dx*.35}px,${dy*.35-120}px) scale(${(1+sc)/1.7}) rotate(-20deg)`,opacity:1,offset:.45},
+    {transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(-160deg)`,opacity:.2}],
+    {duration:850,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{c.remove();rebote();};
+}
+const sinPrecio=()=>carrito.some(i=>PROD[i.id].precio==null);
+const totalCarrito=()=>carrito.reduce((s,i)=>s+(PROD[i.id].precio||0)*i.c,0);
+function pintarCarrito(){
+  const n=carrito.reduce((s,i)=>s+i.c,0), cu=$('#cuenta'); cu.textContent=n; cu.classList.toggle('si',n>0);
+  if(!carrito.length){ $('#lista').innerHTML=`<div class="nada"><img src="logo.webp" alt=""><b>Tu pedido está vacío</b><span>Elige un reloj del catálogo para empezar.</span></div>`; $('#pie').innerHTML=''; return; }
+  $('#lista').innerHTML=carrito.map((i,k)=>{const p=PROD[i.id];return `<div class="item" style="--i:${k}">
+    <div class="mini">${foto(p,'')}</div>
+    <div><b>${esc(p.marca)} ${esc(p.n)}</b><small>${esc(p.detalle)}</small><div class="cant"><button data-menos="${k}" aria-label="Quitar uno"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><span>${i.c}</span><button data-mas="${k}" aria-label="Agregar uno"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+    <div class="pr">${p.precio==null?'Consultar':dinero(p.precio*i.c)}</div></div>`}).join('');
+  const nom=localStorage.getItem('ltu_nombre')||'';
+  const tot=sinPrecio()? (totalCarrito()? dinero(totalCarrito())+' + a consultar':'A consultar') : dinero(totalCarrito());
+  $('#pie').innerHTML=`<div class="total"><span>Total</span><b>${tot}</b></div>
+    <input id="nomCliente" placeholder="Tu nombre" value="${esc(nom)}" autocomplete="name">
+    <button class="btn lleno" id="enviarWA" data-hover>${iconoWA}<span class="t">Enviar pedido</span></button>
+    <p class="nota">Tu pedido se envía como imagen al WhatsApp de la tienda (${TIENDA.telVisible}).</p>`;
+}
+function abrirCajon(on){ $('#cajon').classList.toggle('on',on); $('#velo').classList.toggle('on',on); document.body.classList.toggle('bloqueado',on); if(on) pintarCarrito(); }
+function wa(t){ window.open('https://api.whatsapp.com/send?'+(TIENDA.whatsapp?'phone='+TIENDA.whatsapp+'&':'')+'text='+encodeURIComponent(t),'_blank'); }
+/* ---------- pedido como IMAGEN (ticket dibujado en canvas) ---------- */
+let pedidoListo=null;
+const cargarImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src;});
+function nroPedido(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `TU-${p(d.getDate())}${p(d.getMonth()+1)}-${p(d.getHours())}${p(d.getMinutes())}${Math.floor(Math.random()*90+10)}`; }
+async function dibujarTicket(nom, nro){
+  try{ await Promise.all(['700 40px "Space Grotesk"','400 40px Anton','300 40px "Space Grotesk"'].map(f=>document.fonts.load(f))); }catch(e){}
+  const W=1080, filaH=230, cab=360, pie=360, H=cab+carrito.length*filaH+pie;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
+  // fondo de estudio
+  const g=x.createRadialGradient(W*.5,H*.35,50,W*.5,H*.45,H*.9); g.addColorStop(0,'#f2f2ef'); g.addColorStop(.6,'#d9d9d6'); g.addColorStop(1,'#8d8d8a');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // cabecera negra
+  x.fillStyle='#0b0b0b'; x.fillRect(0,0,W,250);
+  const logo=await cargarImg('logo.webp'); if(logo) x.drawImage(logo,60,45,160,160);
+  x.fillStyle='#f2f2f0'; x.font='400 62px Anton'; x.fillText('LA TRIBU URBANA',250,125);
+  x.fillStyle='#9a9a98'; x.font='700 24px "Space Grotesk"'; x.fillText('R E L O J E S',252,170);
+  x.textAlign='right'; x.fillStyle='#f2f2f0'; x.font='700 30px "Space Grotesk"'; x.fillText('PEDIDO',W-60,105);
+  x.font='400 40px Anton'; x.fillText('#'+nro,W-60,155);
+  x.fillStyle='#9a9a98'; x.font='400 22px "Space Grotesk"';
+  x.fillText(new Date().toLocaleString('es-VE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),W-60,195);
+  x.textAlign='left';
+  // cliente
+  x.fillStyle='#0b0b0b'; x.font='700 22px "Space Grotesk"'; x.fillText('CLIENTE',60,310);
+  x.font='300 40px "Space Grotesk"'; x.fillText(nom||'—',200,312);
+  // filas
+  let y=cab;
+  for(const it of carrito){
+    const p=PROD[it.id];
+    x.fillStyle='rgba(255,255,255,.72)'; redondo(x,60,y,W-120,filaH-24,28); x.fill();
+    const im=await cargarImg(p.img);
+    if(im){ const h=filaH-60, w=h*im.width/im.height; x.save(); x.shadowColor='rgba(0,0,0,.25)'; x.shadowBlur=18; x.shadowOffsetY=8; x.drawImage(im,90+(130-w)/2,y+18,w,h); x.restore(); }
+    x.fillStyle='#6d6d6b'; x.font='700 20px "Space Grotesk"'; x.fillText(p.marca.toUpperCase(),250,y+62);
+    x.fillStyle='#0b0b0b'; x.font='400 44px "Space Grotesk"'; x.fillText(p.n,250,y+110);
+    x.fillStyle='#4a4a48'; x.font='400 22px "Space Grotesk"'; x.fillText(p.detalle,250,y+150);
+    x.textAlign='right'; x.fillStyle='#0b0b0b'; x.font='400 46px Anton'; x.fillText('× '+it.c,W-90,y+90);
+    x.font='700 24px "Space Grotesk"'; x.fillStyle='#4a4a48'; x.fillText(p.precio==null?'Precio a consultar':dinero(p.precio*it.c),W-90,y+150);
+    x.textAlign='left'; y+=filaH;
+  }
+  // total
+  const piezas=carrito.reduce((s,i)=>s+i.c,0);
+  y+=20; x.fillStyle='#0b0b0b'; redondo(x,60,y,W-120,150,28); x.fill();
+  x.fillStyle='#9a9a98'; x.font='700 22px "Space Grotesk"'; x.fillText(`TOTAL · ${piezas} ${piezas===1?'RELOJ':'RELOJES'}`,100,y+62);
+  x.fillStyle='#f2f2f0'; x.font='400 58px Anton'; x.textAlign='right';
+  x.fillText(sinPrecio()? (totalCarrito()? dinero(totalCarrito())+' + a consultar':'A CONSULTAR') : dinero(totalCarrito()),W-100,y+100);
+  x.textAlign='center'; x.fillStyle='#3b3b3a'; x.font='400 24px "Space Grotesk"';
+  x.fillText('Pedido enviado desde el catálogo de La Tribu Urbana',W/2,y+215);
+  x.font='700 26px "Space Grotesk"'; x.fillText('WhatsApp '+TIENDA.telVisible,W/2,y+255);
+  x.textAlign='left';
+  return new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));
+}
+function redondo(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
+const archivoPedido=()=>new File([pedidoListo.blob],`pedido-${pedidoListo.nro}.jpg`,{type:'image/jpeg'});
+async function enviarPedido(){
+  const nom=($('#nomCliente')?.value||'').trim();
+  if(!nom){ aviso('Escribe tu nombre'); $('#nomCliente')?.focus(); return; }
+  localStorage.setItem('ltu_nombre',nom);
+  const bt=$('#enviarWA'); bt.disabled=true; bt.querySelector(".t").textContent="Preparando…";
+  try{
+    const nro=nroPedido(), blob=await dibujarTicket(nom,nro);
+    if(!blob) throw new Error('sin imagen');
+    if(pedidoListo) URL.revokeObjectURL(pedidoListo.url);
+    pedidoListo={nro,blob,url:URL.createObjectURL(blob)};
+    verPedidoListo();
+  }catch(e){ console.warn(e); aviso('No se pudo crear la imagen'); bt.disabled=false; bt.querySelector(".t").textContent="Enviar pedido"; }
+}
+function verPedidoListo(){
+  const movil=navigator.canShare?.({files:[archivoPedido()]});
+  $('#lista').innerHTML=`<div class="ticket-listo">
+    <img src="${pedidoListo.url}" alt="Pedido ${pedidoListo.nro}">
+    <p class="paso"><b>Último paso:</b> ${movil
+      ? `toca el botón, elige <b>WhatsApp</b> y el chat de <b>La Tribu Urbana (${TIENDA.telVisible})</b>. Se envía solo la imagen de tu pedido.`
+      : `toca el botón: se copia la imagen y se abre el chat de La Tribu Urbana. Ahí <b>pégala (Ctrl+V)</b> y envía.`}</p></div>`;
+  $('#pie').innerHTML=`<button class="btn lleno" id="enviarImg" data-hover>${iconoWA} Enviar imagen por WhatsApp</button>
+    <div class="fila-bt"><button class="link" id="descargarImg">Descargar imagen</button><button class="link" id="editarPedido">Editar pedido</button></div>`;
+}
+async function enviarImagenWA(){
+  if(!pedidoListo) return;
+  const file=archivoPedido();
+  if(navigator.canShare?.({files:[file]})){ try{ await navigator.share({files:[file]}); }catch(e){} return; }
+  try{
+    const png=await new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(ok,'image/png');};im.src=pedidoListo.url;});
+    await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+    aviso('Imagen copiada · pégala en el chat (Ctrl+V)');
+  }catch(e){ descargarImagen(); aviso('Imagen descargada · adjúntala en el chat'); }
+  window.open('https://api.whatsapp.com/send?phone='+TIENDA.whatsapp,'_blank','noopener');
+}
+function descargarImagen(){ const a=document.createElement('a'); a.href=pedidoListo.url; a.download=`pedido-${pedidoListo.nro}.jpg`; a.click(); }
+let avisoT; function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(avisoT);avisoT=setTimeout(()=>a.classList.remove('on'),2000);}
+
+/* =========================================================
+   Efectos
+   ========================================================= */
+function partir(el){ el.innerHTML=[...el.textContent].map(ch=>ch===' '?'<span>&nbsp;</span>':`<span>${ch}</span>`).join(''); el.querySelectorAll('span').forEach((s,k)=>s.style.setProperty('--i',k+(el.classList.contains('hueca')?8:0))); }
+function scramble(el){ const fin=el.innerHTML, txt=el.textContent, ch='▓▒░#@%&/\\|<>XO01'; let f=0; const tot=24;
+  const run=()=>{f++; if(f>=tot){el.innerHTML=fin;return;} el.textContent=[...txt].map((c,i)=>c===' '?' ':(i<txt.length*f/tot?c:ch[(Math.random()*ch.length)|0])).join(''); requestAnimationFrame(run);}; run(); }
+const ioScr=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);ioScr.unobserve(e.target);}}),{threshold:.6});
+function manifiesto(){ const m=$('#manifiesto'); m.innerHTML=m.textContent.split(' ').map(w=>`<span class="pal">${w}</span>`).join(' '); const pals=[...m.children];
+  addEventListener('scroll',()=>{ if(vista!=='inicio') return; const r=m.getBoundingClientRect(), k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.4)));
+    pals.forEach((p,i)=>p.classList.toggle('on',i<k*pals.length*1.05)); },{passive:true}); }
+function iman(){ if(!matchMedia('(pointer:fine)').matches) return;
+  document.addEventListener('pointermove',e=>{ const b=e.target.closest('[data-magnet]');
+    $$('[data-magnet]').forEach(x=>{if(x!==b){x.style.setProperty('--x','0px');x.style.setProperty('--y','0px');}});
+    if(b){const r=b.getBoundingClientRect();b.style.setProperty('--x',((e.clientX-r.left-r.width/2)*.25)+'px');b.style.setProperty('--y',((e.clientY-r.top-r.height/2)*.35)+'px');}
+    cursor.classList.toggle('grande',!!e.target.closest('[data-hover]')); }); }
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.btn'); if(!b) return; const r=b.getBoundingClientRect(), s=document.createElement('span'), d=Math.max(r.width,r.height);
+  s.className='onda'; Object.assign(s.style,{width:d+'px',height:d+'px',left:(e.clientX-r.left-d/2)+'px',top:(e.clientY-r.top-d/2)+'px'}); b.appendChild(s); setTimeout(()=>s.remove(),650); });
+if(!MOVIL) addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+  $$('.fondo-esfera').forEach(f=>{f.style.setProperty('--px',(x*-18)+'px');f.style.setProperty('--py',(y*-14)+'px');});
+  const dr=$('.det-reloj'); if(dr){dr.style.setProperty('--px',(x*-10)+'px');dr.style.setProperty('--py',(y*-8)+'px');}
+  if(vista==='inicio') $('#relojHero').style.transform=`rotateY(${x*22}deg) rotateX(${-y*18}deg)`;
+});
+
+/* =========================================================
+   Eventos
+   ========================================================= */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const add=t.closest('[data-add]');
+  if(add){ e.preventDefault(); e.stopPropagation(); const id=add.dataset.add;
+    const fuente=(vista==='reloj'&&actual&&actual.id===id&&add.closest('.det-info'))? $('#detRW img') : add.closest('.tarjeta')?.querySelector('.rw img');
+    agregar(id,fuente); return; }
+  const tar=t.closest('.tarjeta'); if(tar){ abrir(tar.dataset.id,tar); return; }
+  if(t.closest('#relojHero')){ abrir(PROD[HERO_ID]?HERO_ID:(PRODUCTOS.find(p=>p.tipo!=='foto'&&p.cat==='Relojes')||PRODUCTOS[0]).id,$('#relojHero')); return; }
+  const mod=t.closest('[data-modelo]'); if(mod){ filtroModelo=mod.dataset.modelo; transicion(()=>{ pintarFiltros(); pintarGrilla(true); const top=$('#catalogo').getBoundingClientRect().top+scrollY-10; if(scrollY>top+200) scrollTo(0,top); },'filtro'); mod.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); return; }
+  const chip=t.closest('[data-cat]'); if(chip){ cambiarFiltro(chip.dataset.cat); chip.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); return; }
+  if(t.closest('[data-ver-todo]')){ irCatalogo=true; cerrar(); return; }
+  if(t.closest('[data-zoom]')){ $('#vitrina').classList.toggle('zoom'); return; }
+  if(t.closest('[data-volver]')){ e.preventDefault(); cerrar(); return; }
+  if(t.closest('[data-ir="inicio"]')){ e.preventDefault(); if(vista!=='inicio') cerrar(); else scrollTo({top:0,behavior:'smooth'}); return; }
+  const pg=t.closest('[data-preguntar]'); if(pg){ e.preventDefault(); const p=PROD[pg.dataset.preguntar]; wa(`Hola La Tribu Urbana 👋 Me interesa el *${p.marca} ${p.n}* (${p.detalle}). ¿Está disponible y qué precio tiene?`); return; }
+  if(t.closest('#irCatalogo')){ e.preventDefault(); $('#catalogo').scrollIntoView({behavior:'smooth'}); return; }
+  if(t.closest('#waHero')||t.closest('#waPie')){ e.preventDefault(); wa('Hola La Tribu Urbana 👋 Vi el catálogo y quiero información de los relojes.'); return; }
+  if(t.closest('#btnCarrito')){ abrirCajon(true); return; }
+  if(t.closest('#cerrarCajon')||t.id==='velo'){ abrirCajon(false); return; }
+  const mas=t.closest('[data-mas]'), men=t.closest('[data-menos]');
+  if(mas){ const it=carrito[+mas.dataset.mas], p=PROD[it.id]; if(p.stock>0&&it.c>=p.stock){ aviso(`Solo hay ${p.stock} disponible${p.stock>1?'s':''}`); return; } it.c++; guardar(); pintarCarrito(); return; }
+  if(men){ const k=+men.dataset.menos; carrito[k].c--; if(carrito[k].c<=0) carrito.splice(k,1); guardar(); pintarCarrito(); return; }
+  if(t.closest('#enviarWA')){ enviarPedido(); return; }
+  if(t.closest('#enviarImg')){ enviarImagenWA(); return; }
+  if(t.closest('#descargarImg')){ descargarImagen(); return; }
+  if(t.closest('#editarPedido')){ pintarCarrito(); return; }
+});
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#cajon').classList.contains('on')) abrirCajon(false); else if($('#vitrina.zoom')) $('#vitrina').classList.remove('zoom'); else if(vista==='reloj') cerrar(); } });
+addEventListener('popstate',()=>{ const m=location.hash.match(/^#\/reloj\/(.+)$/); if(m&&PROD[m[1]]) abrir(m[1],null,true); else cerrar(true); });
+addEventListener('resize',()=>{ if(!MOVIL) BG.luzObj=luzPara(vista); });
+
+/* =========================================================
+   Arranque
+   ========================================================= */
+(async function init(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  await cargarDelPanel();
+  carrito=carrito.filter(i=>PROD[i.id]);
+  $('.ico-wa').outerHTML=iconoWA;
+  await Promise.all(PRODUCTOS.filter(p=>!p.w).map(p=>new Promise(r=>{const i=new Image();i.onload=()=>{p.w=i.naturalWidth/i.naturalHeight;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r);};i.onerror=r;i.src=p.img;})));
+  $('#anio').textContent=new Date().getFullYear();
+  const H=PROD[HERO_ID] || PRODUCTOS.find(p=>p.tipo!=='foto'&&p.cat==='Relojes') || PRODUCTOS[0];
+  $('#heroRW').innerHTML=foto(H); $('#heroEsf').innerHTML=esferaHTML(H);
+  const marq=['Relojes','Actitud','Lujo','Manada','Estilo','Tribu'], tira=marq.map(w=>`<span>${w}<i class="sep"></i></span>`).join('');
+  $('#marq').innerHTML=tira+tira+tira+tira;
+  $('#introTxt').innerHTML=[...'LA TRIBU URBANA'].map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
+  $$('[data-split]').forEach(partir);
+  pintarFiltros(); pintarGrilla(false); pintarCarrito();
+  $$('[data-scramble]').forEach(e=>ioScr.observe(e));
+  iman();
+  BG.luzObj=luzPara('inicio'); BG.l=[...BG.luzObj];
+  const m=location.hash.match(/^#\/reloj\/(.+)$/);
+  if(m&&PROD[m[1]]){ history.replaceState({},'',location.pathname); history.pushState({id:m[1]},'','#/reloj/'+m[1]); }
+  requestAnimationFrame(bucle);
+  let hecho=false;
+  const salir=()=>{ if(hecho) return; hecho=true;
+    BG.onObj=1; BG.pulso=1;   // se encienden las luces del estudio
+    const fin=()=>{ document.body.classList.remove('bloqueado'); document.body.classList.add('listo'); if(m&&PROD[m[1]]) setTimeout(()=>abrir(m[1],null,true),300); };
+    const upd=()=>{ $('#intro').remove(); $('#logoCab').style.viewTransitionName='logo'; };
+    if(document.startViewTransition&&!reduce){ document.documentElement.dataset.vt='intro';
+      const t=document.startViewTransition(upd); t.ready.catch(()=>{});
+      t.finished.catch(()=>{}).then(()=>{ delete document.documentElement.dataset.vt; $('#logoCab').style.viewTransitionName=''; });
+      setTimeout(fin,350);
+    } else { upd(); fin(); }
+  };
+  $('#intro').addEventListener('click',salir);
+  const yaVisto=sessionStorage.getItem('ltu_intro'); sessionStorage.setItem('ltu_intro','1');
+  Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,(reduce||yaVisto)?350:1900))]).then(salir);
+})();
+</script>
+</body>
+</html>

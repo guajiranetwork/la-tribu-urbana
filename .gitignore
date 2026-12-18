@@ -1,0 +1,10 @@
+# secretos y estado del servidor
+datos/clave.hash
+datos/sesiones.json
+datos/respaldos/
+datos/papelera/
+datos/borrados.jsonl
+# respaldos locales de versiones viejas
+index-v*.html
+propuesta*.html
+__pycache__/
